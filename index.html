@@ -1239,7 +1239,7 @@
                 <div class="legal-pane-topbar">
                     <div class="legal-pane-info">
                         <h2>Privacy Policy</h2>
-                        <p>Skrollify (<code>com.ayanhaider.skrollify</code>) · Effective Date: November 24, 2026</p>
+                        <p>Skrollify (<code>com.ayanhaider.skrollify</code>) · Effective Date: December 21, 2026</p>
                     </div>
                     <a href="privacy.html" class="btn-standalone-link" target="_blank">
                         <span>Open Dedicated Page</span>
@@ -1250,7 +1250,7 @@
                     
     <div class="app-id-banner">
         <span>Application ID: <code>com.ayanhaider.skrollify</code></span>
-        <span>Effective Date: November 24, 2026</span>
+        <span>Effective Date: December 21, 2026</span>
     </div>
 
     <div class="highlight-box">
@@ -1265,7 +1265,7 @@
     <h2>2. AccessibilityService API Disclosure (Mandatory Google Play Compliance)</h2>
     <p>To deliver real-time mindful scroll counting and automated feed break enforcement, Skrollify requires the Android <strong>AccessibilityService API</strong> (<code>android.permission.BIND_ACCESSIBILITY_SERVICE</code>). In accordance with Google Play Developer Program Policies, we declare the following with complete transparency:</p>
     <ul>
-        <li><strong>Specific Purpose:</strong> The AccessibilityService is utilized exclusively to detect vertical scroll gestures, window transitions, and short-video container state changes within designated target applications (Instagram Reels, YouTube Shorts, TikTok, Snapchat Spotlight, and Facebook Reels).</li>
+        <li><strong>Specific Purpose:</strong> The AccessibilityService is utilized exclusively to detect vertical scroll gestures, window transitions, and short-video container state changes within designated target applications (Instagram Reels, YouTube Shorts, TikTok, Snapchat Spotlight, and Facebook Reels, including the Lite versions of Instagram, TikTok and Facebook).</li>
         <li><strong>Strictly Local Event Evaluation:</strong> All accessibility event processing (evaluating view resource IDs, scroll positions, and window content changes) occurs entirely on your physical device in volatile system memory.</li>
         <li><strong>NO Surveillance or Media Capture:</strong> Skrollify does NOT record, stream, capture, or transmit screenshots, video feeds, camera images, or microphone audio.</li>
         <li><strong>NO Keystroke or Input Interception:</strong> The service does NOT observe, monitor, or record personal typing, passwords, messages, credit card numbers, or interactive input fields.</li>
@@ -1289,7 +1289,7 @@
                     <td><strong>Short-Video & Screen Time Metrics</strong></td>
                     <td>Daily reel count, vertical swipe tallies, smart break intervals, active app package name.</td>
                     <td>Provide mindful usage tracking, animate 2.5D companion emotions, and enforce user limits.</td>
-                    <td>100% Local Device Sandbox (Room Database). Lawful basis: Performance of contract.</td>
+                    <td>On your device. If you sign in, your daily counts are also backed up to your account (see "Optional Account"). Lawful basis: Performance of contract.</td>
                 </tr>
                 <tr>
                     <td><strong>App Screen Time (Usage Access)</strong></td>
@@ -1298,21 +1298,15 @@
                     <td>Read on your device when you open the Report. Never saved to our servers and never uploaded. You can turn Usage access off at any time. Lawful basis: User Consent.</td>
                 </tr>
                 <tr>
-                    <td><strong>Screen-Color Sampling (Tab Cover Tint)</strong></td>
-                    <td>Single-pixel dominant color sample read in volatile memory during active reels.</td>
-                    <td>Dynamically adapt the floating companion HUD color palette to match dark vs light video feeds.</td>
-                    <td>Volatile In-Memory Only. Never saved to disk, never transmitted. Lawful basis: Legitimate interest.</td>
-                </tr>
-                <tr>
                     <td><strong>Optional Account & Squad Data</strong></td>
-                    <td>Display name, chosen avatar ID, daily aggregate scroll count, streak of days within your daily limit (only if signed in).</td>
-                    <td>Enable optional cloud streak backup and cooperative friend squad leaderboards.</td>
+                    <td>Email address, display name, avatar settings, daily scroll counts and time in short videos for each app, daily limit, tracked apps, streak, groups you joined, and whether you have Premium (only if signed in).</td>
+                    <td>Sign you in, back up your progress so you can restore it, and run the friend group leaderboards.</td>
                     <td>Google Cloud Firebase Firestore (encrypted TLS/AES-256). Lawful basis: User Consent.</td>
                 </tr>
                 <tr>
                     <td><strong>Purchases & Subscriptions</strong></td>
                     <td>Google Play Order ID, product SKU, purchase token, subscription status.</td>
-                    <td>Unlock Pro customisation, advanced companion slots, and support app development.</td>
+                    <td>Unlock Premium features and support app development.</td>
                     <td>Google Play Billing Library / Local verification cache. Lawful basis: Contract fulfillment.</td>
                 </tr>
                 <tr>
@@ -1325,32 +1319,29 @@
         </table>
     </div>
 
-    <h2>4. Volatile Screen-Color Sampling for Tab Cover</h2>
-    <p>To provide a seamless visual integration when the floating companion HUD is active over short-video players, the App may read a single pixel color sample from the active feed container. This color sample is strictly processed in temporary device RAM to adjust the HUD's border tone (light vs dark mode). It is <strong>never written to persistent storage</strong>, never converted to an image, and <strong>never transmitted off your device</strong>.</p>
-
-    <h2>5. Optional Firebase Cloud Account & Friend Squads</h2>
+    <h2>4. Optional Firebase Cloud Account & Friend Squads</h2>
     <p>Creating an account in Skrollify is completely optional. You can enjoy all core tracking, companion animations, and blocking features anonymously without registering.</p>
-    <p>If you choose to create an account (via Google Sign-In or Anonymous Auth):</p>
+    <p>If you choose to create an account (with Google Sign-In, or with your email and a password):</p>
     <ul>
-        <li>We store only your chosen display name, avatar configuration ID, daily total scroll counts, and your streak in Google Cloud Firebase Firestore. Members of a group you join see your name, your count and your streak.</li>
+        <li>We store your email address, display name, avatar settings, daily scroll counts and time in short videos for each app, daily limit, tracked apps, streak, joined groups, and Premium status in Google Cloud Firebase. Members of a group you join see only your name, your daily count and your streak.</li>
         <li>We do NOT store your contacts, browsing history, or detailed timestamps of specific videos watched.</li>
         <li>You can delete your account and all associated cloud data at any time directly in the app or via our <a href="delete-account.html" style="color:var(--emerald-dark); font-weight:800;">Account Deletion Page</a>.</li>
     </ul>
 
-    <h2>6. In-App Purchases & Google Play Billing</h2>
-    <p>All financial transactions, subscriptions, and one-time purchases are processed through Google Play In-App Billing APIs. Skrollify does NOT collect, process, or store credit card numbers, bank accounts, or billing addresses. Payment processing is governed by Google Play's Terms of Service and Privacy Policy.</p>
+    <h2>5. In-App Purchases & Google Play Billing</h2>
+    <p>All financial transactions, including subscriptions, are processed through Google Play In-App Billing APIs. Skrollify does NOT collect, process, or store credit card numbers, bank accounts, or billing addresses. Payment processing is governed by Google Play's Terms of Service and Privacy Policy.</p>
 
-    <h2>7. Data Retention and Account Deletion</h2>
+    <h2>6. Data Retention and Account Deletion</h2>
     <p>We believe you should have complete control over your data:</p>
     <ul>
         <li><strong>Local Data:</strong> All local scroll logs and settings are permanently erased when you clear app data in Android Settings or uninstall the Application.</li>
         <li><strong>Cloud Account Deletion:</strong> You can delete your Firebase account and squad records instantly inside the app by going to Profile > Settings > Delete Account, or by submitting a deletion request at <a href="delete-account.html" style="color:var(--emerald-dark); font-weight:800;">https://skrollify.com/delete-account</a>. All cloud records are permanently purged within 48 business hours.</li>
     </ul>
 
-    <h2>8. Children's Privacy (COPPA & GDPR-K Compliance)</h2>
+    <h2>7. Children's Privacy (COPPA & GDPR-K Compliance)</h2>
     <p>Skrollify is designed as a productivity utility for general audiences aged 13 and older (or 16 in the European Union). We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided personal information without parental consent, please contact us immediately at <code>support@skrollify.com</code> so we can promptly delete the data.</p>
 
-    <h2>9. Contact Us</h2>
+    <h2>8. Contact Us</h2>
     <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact:</p>
     <p><strong>Developer:</strong> Ayan Haider<br>
     <strong>Official Support Email:</strong> <a href="mailto:support@skrollify.com" style="color:var(--emerald-dark); font-weight:800;">support@skrollify.com</a><br>
@@ -1365,7 +1356,7 @@
                 <div class="legal-pane-topbar">
                     <div class="legal-pane-info">
                         <h2>Terms & Conditions</h2>
-                        <p>Skrollify (<code>com.ayanhaider.skrollify</code>) · Effective Date: November 24, 2026</p>
+                        <p>Skrollify (<code>com.ayanhaider.skrollify</code>) · Effective Date: December 21, 2026</p>
                     </div>
                     <a href="terms.html" class="btn-standalone-link" target="_blank">
                         <span>Open Dedicated Page</span>
@@ -1376,7 +1367,7 @@
                     
     <div class="app-id-banner">
         <span>Application: <code>com.ayanhaider.skrollify</code></span>
-        <span>Effective Date: November 24, 2026</span>
+        <span>Effective Date: December 21, 2026</span>
     </div>
 
     <h2>1. Acceptance of Terms</h2>
@@ -1387,25 +1378,34 @@
 
     <h2>3. Accessibility Service Usage & Consent</h2>
     <p>To count short-video scrolls and provide mindful feed intervention, the Application utilizes Android's AccessibilityService API. By granting Accessibility permission, you expressly acknowledge and consent to local evaluation of vertical scroll gestures within supported video applications. You may revoke this permission at any time in Android System Settings.</p>
+    <p>The Application may also ask for Usage Access (to show each app's screen time in your Report), for permission to display over other apps (for the floating emoji and the break cards), and for notifications. Each of these is your choice, and you can turn it off at any time in Android System Settings. A feature that needs a permission does not work without it.</p>
 
-    <h2>4. Subscriptions, Payments & Free Trial</h2>
-    <p>Certain advanced features, themes, and companion options may require a paid subscription or one-time in-app purchase processed through Google Play:</p>
+    <h2>4. Subscriptions & Payments</h2>
+    <p>Skrollify is free to download and use. Skrollify Premium (Pro) is an optional subscription, billed monthly or annually through Google Play. It unlocks Scroll Control (Smart Break, Auto-Exit and Block Apps), Weekly Insights & Trends, and more friend groups.</p>
     <ul>
+        <li><strong>Price:</strong> Google Play shows the price for your country before you pay. Prices can differ between countries.</li>
         <li><strong>Billing:</strong> Payments are billed to your Google Play account upon purchase confirmation.</li>
-        <li><strong>Automatic Renewal:</strong> Recurring subscriptions automatically renew unless canceled at least 24 hours prior to the end of the current billing cycle.</li>
-        <li><strong>Managing Subscriptions:</strong> You can manage or cancel your subscription at any time in the Google Play Store app under Payments & Subscriptions.</li>
+        <li><strong>Automatic Renewal:</strong> Subscriptions automatically renew unless canceled at least 24 hours prior to the end of the current billing cycle.</li>
+        <li><strong>Managing Subscriptions:</strong> You can manage or cancel your subscription at any time in the Google Play Store app under Payments & Subscriptions. Uninstalling the Application or deleting your Skrollify account does not cancel a subscription.</li>
     </ul>
 
-    <h2>5. Intellectual Property</h2>
+    <h2>5. Limits, Breaks & Waiting Times</h2>
+    <p>Some features are made to be hard to switch off, because that is how they help you. When you turn on a Smart Break, Auto-Exit, Block Apps or the Daily Limit Lock, the Application may cover or close short videos, and may ask you to wait or to pass a short quiz before the feature turns off. You can always stop these features by turning off the Application's permissions in Android System Settings or by uninstalling it.</p>
+
+    <h2>6. Accounts & Friend Groups</h2>
+    <p>An account is optional. If you join a friend group, its members can see your name, your daily scroll count and your streak. Please choose a name that is not offensive and does not pretend to be someone else, and share a group code only with people you want in the group. You can leave a group or delete your account at any time.</p>
+
+    <h2>7. Intellectual Property</h2>
     <p>All rights, title, and interest in and to Skrollify, including but not limited to the living 2.5D companion artwork, mascots, user interface designs, logos, animations, code, and documentation, are the exclusive intellectual property of Ayan Haider, protected by international copyright and intellectual property laws.</p>
 
-    <h2>6. Disclaimer of Warranties</h2>
+    <h2>8. Disclaimer of Warranties</h2>
     <p>The Application is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, whether express or implied. While we strive to maintain uninterrupted tracking across third-party apps, we do not warrant that third-party video apps will not update their layouts or interfere with event detection.</p>
+    <p>Scroll counts, screen times and streaks are there to help you notice your habits. They can be incomplete or slightly wrong, for example after another app changes its layout. Skrollify is not medical or psychological advice.</p>
 
-    <h2>7. Limitation of Liability</h2>
+    <h2>9. Limitation of Liability</h2>
     <p>To the maximum extent permitted by applicable law, in no event shall the developer be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use or inability to use the Application.</p>
 
-    <h2>8. Governing Law & Contact</h2>
+    <h2>10. Governing Law & Contact</h2>
     <p>These Terms shall be governed by and construed in accordance with applicable laws. For questions regarding these Terms, contact us at <a href="mailto:support@skrollify.com" style="color:var(--emerald-dark); font-weight:800;">support@skrollify.com</a>.</p>
 
                 </div>
