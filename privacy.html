@@ -259,7 +259,7 @@
         
     <div class="app-id-banner">
         <span>Application ID: <code>com.ayanhaider.skrollify</code></span>
-        <span>Effective Date: November 24, 2026</span>
+        <span>Effective Date: December 21, 2026</span>
     </div>
 
     <div class="highlight-box">
@@ -301,6 +301,12 @@
                     <td>100% Local Device Sandbox (Room Database). Lawful basis: Performance of contract.</td>
                 </tr>
                 <tr>
+                    <td><strong>App Screen Time (Usage Access)</strong></td>
+                    <td>How long each app you choose to track (the supported short-video apps, WhatsApp, Reddit, LinkedIn) was open on your screen, as Android reports it. Only after you allow Usage access in Android settings.</td>
+                    <td>Show each app's screen time in the Report screen.</td>
+                    <td>Read on your device when you open the Report. Never saved to our servers and never uploaded. You can turn Usage access off at any time. Lawful basis: User Consent.</td>
+                </tr>
+                <tr>
                     <td><strong>Screen-Color Sampling (Tab Cover Tint)</strong></td>
                     <td>Single-pixel dominant color sample read in volatile memory during active reels.</td>
                     <td>Dynamically adapt the floating companion HUD color palette to match dark vs light video feeds.</td>
@@ -308,7 +314,7 @@
                 </tr>
                 <tr>
                     <td><strong>Optional Account & Squad Data</strong></td>
-                    <td>Display name, chosen avatar ID, daily aggregate scroll count (only if signed in).</td>
+                    <td>Display name, chosen avatar ID, daily aggregate scroll count, streak of days within your daily limit (only if signed in).</td>
                     <td>Enable optional cloud streak backup and cooperative friend squad leaderboards.</td>
                     <td>Google Cloud Firebase Firestore (encrypted TLS/AES-256). Lawful basis: User Consent.</td>
                 </tr>
@@ -335,7 +341,7 @@
     <p>Creating an account in Skrollify is completely optional. You can enjoy all core tracking, companion animations, and blocking features anonymously without registering.</p>
     <p>If you choose to create an account (via Google Sign-In or Anonymous Auth):</p>
     <ul>
-        <li>We store only your chosen display name, avatar configuration ID, and daily total scroll counts in Google Cloud Firebase Firestore.</li>
+        <li>We store only your chosen display name, avatar configuration ID, daily total scroll counts, and your streak in Google Cloud Firebase Firestore. Members of a group you join see your name, your count and your streak.</li>
         <li>We do NOT store your contacts, browsing history, or detailed timestamps of specific videos watched.</li>
         <li>You can delete your account and all associated cloud data at any time directly in the app or via our <a href="delete-account.html" style="color:var(--emerald-dark); font-weight:800;">Account Deletion Page</a>.</li>
     </ul>
