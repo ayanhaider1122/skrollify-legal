@@ -1,1637 +1,347 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skrollify - Mindful Short-Video Companion for Android</title>
-    <meta name="description" content="Skrollify is the mindful short-video companion for Android. Real-time reel tracking on Instagram, TikTok, YouTube Shorts, and Snapchat with 2.5D living companions, floating HUD counter, and smart feed locks.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="skrollify_logo.png">
-    <style>
-        :root {
-            --bg-canvas: #FAF7F2;
-            --card-surface: #FFFFFF;
-            --card-subtle: #F7F3EB;
-            --text-primary: #1C1917;
-            --text-secondary: #57534E;
-            --text-muted: #78716C;
-            --border: #E8DFD1;
-            --border-subtle: #F0EAE1;
-            --emerald: #10B981;
-            --emerald-hover: #059669;
-            --emerald-dark: #065F46;
-            --emerald-soft: #ECFDF5;
-            --emerald-border: #A7F3D0;
-            --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.04);
-            --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.06);
-            --shadow-lg: 0 16px 40px rgba(28, 25, 23, 0.08);
-            --shadow-emerald: 0 10px 28px rgba(16, 185, 129, 0.22);
-            --header-height: 72px;
-        }
-
-        /* Universal mobile sideways-scroll fix: clip, not hidden, to keep sticky nav working */
-        html, body {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: clip;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-            scroll-padding-top: var(--header-height);
-        }
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-        img, video, svg, canvas {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-        .section, .container {
-            width: 100%;
-            max-width: 1200px;
-            margin-inline: auto;
-            padding-inline: 16px;
-            box-sizing: border-box;
-        }
-        img, video, svg, canvas {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        body {
-            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background-color: var(--bg-canvas);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        /* Top Sticky Navigation */
-        nav {
-            background: rgba(250, 247, 242, 0.95);
-            backdrop-filter: blur(14px);
-            border-bottom: 1.5px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            height: var(--header-height);
-            box-shadow: 0 2px 14px rgba(28, 25, 23, 0.03);
-        }
-        .nav-container {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 20px;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--text-primary);
-            font-weight: 900;
-            font-size: 20px;
-            letter-spacing: -0.3px;
-        }
-        .brand img {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.2);
-        }
-        .brand-badge {
-            font-size: 10px;
-            font-weight: 800;
-            background: var(--emerald-soft);
-            color: var(--emerald-dark);
-            border: 1px solid var(--emerald-border);
-            padding: 2px 7px;
-            border-radius: 100px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-        .nav-link {
-            text-decoration: none;
-            color: var(--text-secondary);
-            font-weight: 700;
-            font-size: 15px;
-            transition: color 0.2s ease;
-            position: relative;
-            padding: 4px 0;
-        }
-        .nav-link:hover, .nav-link.active {
-            color: var(--emerald-dark);
-        }
-        .nav-link.active::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: var(--emerald);
-            border-radius: 2px;
-        }
-        .nav-btn {
-            background: var(--emerald);
-            color: #FFFFFF;
-            padding: 8px 18px;
-            border-radius: 100px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 14px;
-            transition: all 0.2s ease;
-            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.22);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-        }
-        .nav-btn:hover {
-            background: var(--emerald-hover);
-            transform: translateY(-1px);
-        }
-
-        /* Mobile Hamburger Button */
-        .hamburger-btn {
-            display: none;
-            background: none;
-            border: none;
-            padding: 8px;
-            cursor: pointer;
-            color: var(--text-primary);
-            font-size: 24px;
-            line-height: 1;
-            font-family: inherit;
-        }
-
-        /* Mobile Menu Drawer */
-        .mobile-menu-overlay {
-            display: none;
-            position: fixed;
-            top: var(--header-height);
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(28, 25, 23, 0.45);
-            backdrop-filter: blur(4px);
-            z-index: 999;
-        }
-        .mobile-menu-drawer {
-            background: var(--card-surface);
-            border-bottom: 1.5px solid var(--border);
-            padding: 20px 24px 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            box-shadow: var(--shadow-lg);
-        }
-        .mobile-menu-drawer .nav-link {
-            font-size: 17px;
-            font-weight: 800;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        /* Hero Section (#home) */
-        .hero {
-            padding: 56px 20px 36px;
-            text-align: center;
-            position: relative;
-            overflow: clip;
-        }
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: var(--emerald-soft);
-            color: var(--emerald-dark);
-            border: 1.5px solid var(--emerald-border);
-            padding: 5px 14px;
-            border-radius: 100px;
-            font-size: 13px;
-            font-weight: 800;
-            margin-bottom: 20px;
-        }
-        .hero h1 {
-            font-size: clamp(30px, 6.5vw, 50px);
-            font-weight: 900;
-            line-height: 1.18;
-            letter-spacing: -0.8px;
-            color: var(--text-primary);
-            max-width: 800px;
-            margin: 0 auto 16px;
-        }
-        .hero h1 span.gradient {
-            background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero p.lead {
-            font-size: clamp(15px, 3.8vw, 18px);
-            color: var(--text-secondary);
-            max-width: 660px;
-            margin: 0 auto 28px;
-            font-weight: 600;
-            line-height: 1.55;
-        }
-        .hero-actions {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-        }
-        .btn-primary {
-            background: var(--emerald);
-            color: #FFFFFF;
-            padding: 13px 26px;
-            border-radius: 100px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 15.5px;
-            box-shadow: var(--shadow-emerald);
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 48px;
-        }
-        .btn-primary:hover {
-            background: var(--emerald-hover);
-            transform: translateY(-1px);
-        }
-        .btn-secondary {
-            background: var(--card-surface);
-            color: var(--text-primary);
-            border: 1.5px solid var(--border);
-            padding: 13px 22px;
-            border-radius: 100px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 15.5px;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 48px;
-        }
-        .btn-secondary:hover {
-            border-color: var(--emerald);
-            color: var(--emerald-dark);
-        }
-
-        /* Showcase Section (#showcase) */
-        .showcase-section {
-            width: 100%;
-            max-width: 1140px;
-            margin: 0 auto 70px;
-            padding: 0 16px;
-            overflow: clip;
-            box-sizing: border-box;
-        }
-        .showcase-header {
-            text-align: center;
-            margin-bottom: 24px;
-            width: 100%;
-            max-width: 100%;
-        }
-        .showcase-title {
-            font-size: clamp(24px, 5vw, 32px);
-            font-weight: 900;
-            color: var(--text-primary);
-            letter-spacing: -0.5px;
-            margin-bottom: 8px;
-        }
-        .showcase-subtitle {
-            font-size: 15px;
-            color: var(--text-secondary);
-            font-weight: 600;
-        }
-
-        .showcase-nav-pills {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            width: 100%;
-            max-width: 100%;
-        }
-        .showcase-nav-pill {
-            background: var(--card-surface);
-            color: var(--text-secondary);
-            border: 1.5px solid var(--border);
-            padding: 7px 16px;
-            border-radius: 100px;
-            font-size: 13.5px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: inherit;
-        }
-        .showcase-nav-pill.active {
-            background: var(--emerald-dark);
-            color: #FFFFFF;
-            border-color: var(--emerald-dark);
-            box-shadow: 0 2px 8px rgba(6, 95, 70, 0.25);
-        }
-
-        /* Native touch carousel: horizontal scroll inside, vertical goes to page */
-        .showcase-slider-wrapper {
-            width: 100%;
-            max-width: 100%;
-            overflow: hidden;
-            position: relative;
-            box-sizing: border-box;
-        }
-        .showcase-grid {
-            display: flex;
-            align-items: flex-start;
-            justify-content: flex-start;
-            gap: 20px;
-            padding: 8px 16px 20px;
-            overflow-x: auto;
-            overflow-y: hidden;
-            scroll-snap-type: x mandatory;
-            overscroll-behavior-x: contain;
-            touch-action: pan-x pan-y;
-            max-width: 100%;
-            width: 100%;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
-            box-sizing: border-box;
-        }
-        @media (min-width: 960px) {
-            .showcase-grid {
-                justify-content: center;
-            }
-        }
-        .showcase-grid::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* Completely static phone cards */
-        .phone-card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            scroll-snap-align: center;
-            flex: 0 0 min(82vw, 280px);
-            max-width: 280px;
-            width: min(82vw, 280px);
-            transition: transform 0.2s ease;
-            box-sizing: border-box;
-        }
-        .phone-card:hover {
-            transform: translateY(-3px);
-        }
-
-        .phone-frame {
-            width: 100%;
-            height: 540px;
-            background: #111417;
-            border-radius: 38px;
-            padding: 9px;
-            box-shadow: 
-                0 0 0 2px #2A303A,
-                0 0 0 4px #0F1216,
-                0 16px 36px rgba(16, 24, 40, 0.12),
-                0 4px 12px rgba(16, 24, 40, 0.06);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-        .phone-card.hero-card .phone-frame {
-            box-shadow: 
-                0 0 0 2.5px #10B981,
-                0 0 0 4.5px #065F46,
-                0 20px 48px rgba(16, 185, 129, 0.20),
-                0 6px 16px rgba(28, 25, 23, 0.08);
-        }
-        .screen-container {
-            width: 100%;
-            height: 100%;
-            border-radius: 29px;
-            overflow: hidden;
-            background: #000000;
-            position: relative;
-        }
-        .screen-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            display: block;
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
-        }
-        .camera-notch {
-            position: absolute;
-            top: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 68px;
-            height: 16px;
-            background: #000000;
-            border-radius: 20px;
-            z-index: 30;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 10px;
-        }
-        .camera-lens {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #1E293B;
-            border: 1px solid #334155;
-        }
-        .phone-label {
-            margin-top: 14px;
-            text-align: center;
-        }
-        .phone-label-tag {
-            display: inline-block;
-            background: var(--card-surface);
-            color: var(--emerald-dark);
-            border: 1px solid var(--border);
-            padding: 4px 12px;
-            border-radius: 100px;
-            font-size: 12px;
-            font-weight: 800;
-            margin-bottom: 4px;
-            box-shadow: var(--shadow-sm);
-        }
-        .phone-label-desc {
-            font-size: 13px;
-            color: var(--text-secondary);
-            font-weight: 700;
-            max-width: 250px;
-            line-height: 1.45;
-        }
-
-        .carousel-dots {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 14px;
-        }
-        .carousel-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #D6D3D1;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-        .carousel-dot.active {
-            width: 24px;
-            border-radius: 100px;
-            background: var(--emerald);
-        }
-        .swipe-hint {
-            text-align: center;
-            font-size: 12.5px;
-            font-weight: 800;
-            color: var(--emerald-dark);
-            margin-top: 8px;
-            background: var(--emerald-soft);
-            padding: 4px 12px;
-            border-radius: 100px;
-            width: fit-content;
-            margin-left: auto;
-            margin-right: auto;
-            border: 1px solid var(--emerald-border);
-        }
-
-        /* Features Section (#features) */
-        .features-section {
-            max-width: 1140px;
-            margin: 0 auto 70px;
-            padding: 0 16px;
-            overflow: clip;
-        }
-        .section-header {
-            text-align: center;
-            margin-bottom: 36px;
-        }
-        .section-badge {
-            display: inline-block;
-            background: var(--emerald-soft);
-            color: var(--emerald-dark);
-            border: 1px solid var(--emerald-border);
-            padding: 3px 12px;
-            border-radius: 100px;
-            font-size: 11.5px;
-            font-weight: 800;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .section-title {
-            font-size: clamp(24px, 5vw, 34px);
-            font-weight: 900;
-            color: var(--text-primary);
-            letter-spacing: -0.6px;
-            margin-bottom: 8px;
-        }
-        .section-desc {
-            font-size: 16px;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-            font-weight: 600;
-        }
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 18px;
-        }
-        .feature-card {
-            background: var(--card-surface);
-            border: 1.5px solid var(--border);
-            border-radius: 20px;
-            padding: 26px 22px;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.2s ease;
-        }
-        .feature-card:hover {
-            border-color: var(--emerald);
-            transform: translateY(-2px);
-        }
-        .feature-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            margin-bottom: 16px;
-            background: var(--emerald-soft);
-            color: var(--emerald-dark);
-            border: 1px solid var(--emerald-border);
-        }
-        .feature-card h3 {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-        }
-        .feature-card p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.55;
-        }
-
-        /* Legal Center (#legal) */
-        .legal-section {
-            background: var(--card-subtle);
-            border-top: 1.5px solid var(--border);
-            border-bottom: 1.5px solid var(--border);
-            padding: 60px 16px 70px;
-            overflow: clip;
-        }
-        .legal-container {
-            max-width: 1040px;
-            margin: 0 auto;
-        }
-        .legal-header {
-            text-align: center;
-            margin-bottom: 28px;
-        }
-        .legal-tabs-nav {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 24px;
-        }
-        .legal-tab-btn {
-            background: var(--card-surface);
-            color: var(--text-secondary);
-            border: 1.5px solid var(--border);
-            padding: 10px 22px;
-            border-radius: 100px;
-            font-size: 14.5px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: inherit;
-        }
-        .legal-tab-btn:hover {
-            border-color: var(--emerald);
-            color: var(--emerald-dark);
-        }
-        .legal-tab-btn.active {
-            background: var(--emerald);
-            color: #FFFFFF;
-            border-color: var(--emerald-dark);
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
-        }
-
-        .legal-tab-pane {
-            display: none;
-            background: var(--card-surface);
-            border: 1.5px solid var(--border);
-            border-radius: 24px;
-            padding: 36px 30px;
-            box-shadow: var(--shadow-md);
-            max-width: 100%;
-        }
-        .legal-tab-pane.active {
-            display: block;
-        }
-        .legal-pane-topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 14px;
-            padding-bottom: 20px;
-            margin-bottom: 24px;
-            border-bottom: 1.5px solid var(--border);
-        }
-        .legal-pane-info h2 {
-            font-size: clamp(22px, 4.5vw, 26px);
-            font-weight: 900;
-            color: var(--text-primary);
-            margin-bottom: 2px;
-        }
-        .legal-pane-info p {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-        .btn-standalone-link {
-            background: var(--emerald-soft);
-            color: var(--emerald-dark);
-            border: 1px solid var(--emerald-border);
-            padding: 8px 16px;
-            border-radius: 100px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 13px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s ease;
-        }
-        .btn-standalone-link:hover {
-            background: var(--emerald);
-            color: #FFFFFF;
-        }
-
-        .legal-content {
-            font-size: 14.5px;
-            line-height: 1.7;
-            color: var(--text-primary);
-            max-width: 100%;
-            overflow-wrap: break-word;
-            word-break: break-word;
-        }
-        .legal-content h1, .legal-content h2 {
-            color: var(--text-primary);
-            font-weight: 800;
-            margin-top: 28px;
-            margin-bottom: 10px;
-        }
-        .legal-content h2 {
-            font-size: 19px;
-            border-left: 3.5px solid var(--emerald);
-            padding-left: 10px;
-        }
-        .legal-content h3 {
-            font-size: 16px;
-            font-weight: 800;
-            margin-top: 18px;
-            margin-bottom: 6px;
-        }
-        .legal-content p {
-            margin-bottom: 14px;
-            color: var(--text-secondary);
-        }
-        .legal-content ul, .legal-content ol {
-            margin-bottom: 16px;
-            padding-left: 22px;
-            color: var(--text-secondary);
-        }
-        .legal-content li {
-            margin-bottom: 7px;
-        }
-        .legal-content code {
-            background: var(--card-subtle);
-            border: 1px solid var(--border);
-            padding: 2px 6px;
-            border-radius: 5px;
-            font-size: 13px;
-            font-family: monospace;
-            color: var(--emerald-dark);
-            font-weight: 700;
-            word-break: break-word;
-        }
-        .legal-content .highlight-box {
-            background: var(--emerald-soft);
-            border: 1.5px solid var(--emerald-border);
-            border-radius: 16px;
-            padding: 18px 20px;
-            margin: 20px 0;
-        }
-        .legal-content .highlight-box h3 {
-            color: var(--emerald-dark);
-            margin-top: 0;
-        }
-        .legal-content .highlight-box p {
-            color: var(--emerald-dark);
-            margin-bottom: 0;
-        }
-        .legal-content .app-id-banner {
-            background: var(--card-subtle);
-            border: 1.5px solid var(--border);
-            border-radius: 14px;
-            padding: 14px 18px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        /* Table wrap for clean horizontal scrolling without widening page */
-        .table-wrap {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            max-width: 100%;
-            margin: 16px 0;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-        .table-wrap table {
-            min-width: 520px;
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 13.5px;
-        }
-        .table-wrap th, .table-wrap td {
-            padding: 12px 14px;
-            border-bottom: 1px solid var(--border);
-        }
-        .table-wrap th {
-            background: var(--card-subtle);
-            font-weight: 800;
-            color: var(--text-primary);
-        }
-        .table-wrap tr:last-child td {
-            border-bottom: none;
-        }
-
-        /* Contact Section (#contact) */
-        .contact-section {
-            width: 100%;
-            max-width: 820px;
-            margin: 60px auto 70px;
-            padding: 0 16px;
-            text-align: center;
-            overflow: clip;
-            box-sizing: border-box;
-        }
-        .contact-card {
-            width: 100%;
-            max-width: 100%;
-            box-sizing: border-box;
-            background: var(--card-surface);
-            border: 1.5px solid var(--border);
-            border-radius: 24px;
-            padding: 40px 24px;
-            box-shadow: var(--shadow-md);
-            position: relative;
-            overflow: hidden;
-        }
-        @media (max-width: 480px) {
-            .contact-card {
-                padding: 28px 14px;
-            }
-            .contact-email-box {
-                font-size: 14.5px !important;
-                padding: 10px 14px !important;
-                max-width: 100%;
-                word-break: break-all;
-            }
-            .showcase-nav-pill {
-                padding: 6px 12px;
-                font-size: 12px;
-            }
-        }
-        .contact-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, var(--emerald), var(--emerald-dark));
-        }
-        .contact-card h2 {
-            font-size: clamp(24px, 5vw, 30px);
-            font-weight: 900;
-            margin-bottom: 10px;
-        }
-        .contact-card p.contact-desc {
-            font-size: 15px;
-            color: var(--text-secondary);
-            max-width: 540px;
-            margin: 0 auto 20px;
-            line-height: 1.6;
-        }
-        .contact-email-box {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--emerald-soft);
-            border: 1.5px solid var(--emerald-border);
-            padding: 12px 24px;
-            border-radius: 100px;
-            text-decoration: none;
-            color: var(--emerald-dark);
-            font-weight: 900;
-            font-size: 17px;
-            transition: all 0.2s ease;
-            margin-bottom: 18px;
-        }
-        .contact-email-box:hover {
-            background: var(--emerald);
-            color: #FFFFFF;
-        }
-        .contact-promise {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        .contact-legal-link {
-            font-size: 13.5px;
-            color: var(--emerald-dark);
-            font-weight: 800;
-            text-decoration: underline;
-        }
-
-        /* Footer */
-        footer {
-            background: #111417;
-            color: #94A3B8;
-            padding: 44px 16px 36px;
-            border-top: 1px solid #1E293B;
-            margin-top: auto;
-        }
-        .footer-container {
-            max-width: 1140px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #FFFFFF;
-            font-weight: 900;
-            font-size: 19px;
-            text-decoration: none;
-        }
-        .footer-brand img {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-        }
-        .footer-links {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
-        .footer-link {
-            color: #94A3B8;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 13.5px;
-            transition: color 0.2s ease;
-        }
-        .footer-link:hover {
-            color: var(--emerald);
-        }
-        .footer-legal-subnav {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 18px;
-            padding-top: 18px;
-            border-top: 1px dashed #242E3D;
-        }
-        .footer-sub-link {
-            color: #64748B;
-            text-decoration: none;
-            font-size: 12.5px;
-            font-weight: 700;
-            transition: color 0.2s ease;
-        }
-        .footer-sub-link:hover {
-            color: #94A3B8;
-        }
-        .footer-copy {
-            font-size: 13px;
-            color: #64748B;
-            width: 100%;
-            text-align: center;
-            margin-top: 20px;
-            padding-top: 18px;
-            border-top: 1px solid #1E293B;
-        }
-
-        /* RESPONSIVE BREAKPOINTS */
-        @media (max-width: 860px) {
-            .nav-menu {
-                display: none;
-            }
-            .hamburger-btn {
-                display: block;
-            }
-            .hero {
-                padding: 40px 16px 28px;
-            }
-            .hero-actions .btn-primary, .hero-actions .btn-secondary {
-                width: 100%;
-                max-width: 320px;
-            }
-            .showcase-grid {
-                justify-content: flex-start;
-                padding: 8px 16px 18px;
-            }
-            .phone-card {
-                flex: 0 0 min(82vw, 270px);
-                max-width: 270px;
-            }
-            .phone-frame {
-                height: 520px;
-            }
-            .legal-tab-pane {
-                padding: 24px 16px;
-                border-radius: 18px;
-            }
-            .legal-tab-btn {
-                padding: 8px 16px;
-                font-size: 13.5px;
-            }
-            .btn-standalone-link {
-                width: 100%;
-                justify-content: center;
-            }
-            .footer-container {
-                flex-direction: column;
-                text-align: center;
-                justify-content: center;
-            }
-            .footer-links {
-                justify-content: center;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skrollify: count your short videos and scroll less</title>
+<meta name="description" content="Skrollify counts the short videos you watch in Instagram Reels, YouTube Shorts, TikTok, Facebook Reels and Snapchat Spotlight, and helps you stop. Free for Android, no ads.">
+<link rel="canonical" href="https://skrollify.com/">
+<meta name="theme-color" content="#F7F4ED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skrollify">
+<meta property="og:title" content="Skrollify: count your short videos and scroll less">
+<meta property="og:description" content="Skrollify counts the short videos you watch in Instagram Reels, YouTube Shorts, TikTok, Facebook Reels and Snapchat Spotlight, and helps you stop. Free for Android, no ads.">
+<meta property="og:url" content="https://skrollify.com/">
+<meta property="og:image" content="https://skrollify.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skrollify: Scroll less. Smile more.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="skrollify_logo.png">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<script src="assets/site.js?v=4" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Skrollify", "operatingSystem": "Android 7.0 and up", "applicationCategory": "LifestyleApplication", "description": "Counts the short videos you watch in Reels, Shorts, TikTok and Spotlight, and helps you stop.", "url": "https://skrollify.com/", "image": "https://skrollify.com/skrollify_logo.png", "installUrl": "https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify", "author": {"@type": "Person", "name": "Ayan Haider"}, "publisher": {"@type": "Organization", "name": "Skrollify", "url": "https://skrollify.com/", "logo": "https://skrollify.com/skrollify_logo.png", "email": "support@skrollify.com"}}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="#home"><img src="assets/logo.webp" alt="" width="256" height="256"><span><b>Skroll<i>ify</i></b><small>MINDFUL FOCUS</small></span></a>
+<nav class="nav-wide" aria-label="Main menu"><a href="#features">Features</a><a href="#showcase">Screens</a><a href="#premium">Premium</a><a href="#faq">Questions</a><a href="#legal">Legal</a><a href="#contact">Contact</a></nav>
+<a class="btn btn-g btn-s" href="https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify" target="_blank" rel="noopener">Get the app</a>
+<details class="menu"><summary aria-label="Menu"><span></span></summary><nav aria-label="Main menu"><a href="#home"><img src="assets/icons/house.webp" alt="" width="128" height="128" fetchpriority="low"> Home</a><a href="#how"><img src="assets/icons/bullseye.webp" alt="" width="128" height="128" fetchpriority="low"> How it works</a><a href="#features"><img src="assets/icons/sparkles.webp" alt="" width="128" height="128" fetchpriority="low"> Features</a><a href="#showcase"><img src="assets/icons/mobile_phone.webp" alt="" width="128" height="128" fetchpriority="low"> Screens</a><a href="#premium"><img src="assets/icons/crown.webp" alt="" width="128" height="128" fetchpriority="low"> Premium</a><a href="#faq"><img src="assets/icons/magnifier.webp" alt="" width="128" height="128" fetchpriority="low"> Questions</a><a href="#legal"><img src="assets/icons/locked.webp" alt="" width="128" height="128" fetchpriority="low"> Legal</a><a href="#contact"><img src="assets/icons/email.webp" alt="" width="128" height="128" fetchpriority="low"> Contact</a></nav></details>
+</div></header>
+<main id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#833AB4"/><stop offset=".2" stop-color="#C13584"/><stop offset=".4" stop-color="#E1306C"/><stop offset=".6" stop-color="#FD1D1D"/><stop offset=".8" stop-color="#F77737"/><stop offset="1" stop-color="#FFDC80"/></linearGradient>
+<symbol id="a-instagram" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="url(#ig)"/><rect x="22" y="22" width="56" height="56" rx="18" fill="none" stroke="#fff" stroke-width="7.5"/><circle cx="50" cy="50" r="14" fill="none" stroke="#fff" stroke-width="7.5"/><circle cx="65" cy="35" r="4.2" fill="#fff"/></symbol>
+<symbol id="a-instagram_lite" viewBox="0 0 100 100"><use href="#a-instagram" width="100" height="100"/><rect x="52" y="74" width="48" height="26" rx="11" fill="#fff"/><rect x="56" y="78" width="40" height="18" rx="8" fill="#E1306C"/></symbol>
+<symbol id="a-youtube" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="25" fill="#FFF5F5" stroke="#FCBDBD" stroke-width="4"/><path fill="red" d="M65 20C78 20 80 36 68 43L63 46 69 50C81 57 78 76 62 79L37 81C22 80 20 64 32 57L37 54 31 50C19 43 22 24 38 21Z"/><path fill="#fff" d="M43 39 61 50 43 61Z"/></symbol>
+<symbol id="a-tiktok" viewBox="0 0 100 100"><rect width="100" height="100" rx="26"/><g stroke-width="9" stroke-linecap="round"><g stroke="#FE2C55" fill="#FE2C55" transform="translate(2.5 -1.5)"><path d="M52 22V65M52 24C74 22 80 34 82 44" fill="none"/><ellipse cx="40" cy="68" rx="14" ry="11" stroke="none"/></g><g stroke="#00F2FE" fill="#00F2FE" transform="translate(-2.5 1.5)"><path d="M52 22V65M52 24C74 22 80 34 82 44" fill="none"/><ellipse cx="40" cy="68" rx="14" ry="11" stroke="none"/></g><g stroke="#fff" fill="#fff"><path d="M52 22V65M52 24C74 22 80 34 82 44" fill="none"/><ellipse cx="40" cy="68" rx="14" ry="11" stroke="none"/></g></g></symbol>
+<symbol id="a-tiktok_lite" viewBox="0 0 100 100"><use href="#a-tiktok" width="100" height="100"/><rect x="52" y="74" width="48" height="26" rx="11" fill="#fff"/><rect x="56" y="78" width="40" height="18" rx="8" fill="#00B8C4"/></symbol>
+<symbol id="a-facebook" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#1877F2"/><path d="M56 100V38C56 22 62 16 76 16M36 46H76" fill="none" stroke="#fff" stroke-width="13"/></symbol>
+<symbol id="a-facebook_lite" viewBox="0 0 100 100"><rect x="2.5" y="2.5" width="95" height="95" rx="25" fill="#EFF6FF" stroke="#93C5FD" stroke-width="5"/><path d="M56 94V38C56 22 62 16 76 16M36 46H76" fill="none" stroke="#1877F2" stroke-width="13"/></symbol>
+<symbol id="a-snapchat" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#FFFC00"/><path fill="#fff" stroke="#222" stroke-width="4.5" d="M28 56C26 19 74 19 72 56 82 58 76 66 68 66 64 74 56 70 50 74 44 70 36 74 32 66 24 66 18 58 28 56Z"/></symbol>
+<symbol id="i-like" viewBox="0 0 24 24"><path d="M12 21C5 16 2 12.500 2 8.500A5.300 5.300 0 0 1 12 6a5.300 5.300 0 0 1 10 2.500C22 12.500 19 16 12 21Z"/></symbol>
+<symbol id="i-talk" viewBox="0 0 24 24"><path d="M12 3c5.500 0 10 3.700 10 8.300s-4.500 8.300-10 8.300c-1 0-2-.1-2.900-.4L4 21.500l1.200-3.900C3.200 16 2 13.800 2 11.300 2 6.700 6.500 3 12 3Z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M13.500 4.500 22 11.800l-8.500 7.300v-4.300C8 14.600 4.500 16.300 2 20c.8-6 4.500-10.300 11.500-11.200Z"/></symbol>
+</defs></svg>
 
-    <!-- Sticky Navigation Bar -->
-    <nav>
-        <div class="nav-container">
-            <a href="#home" class="brand">
-                <img src="skrollify_logo.png" alt="Skrollify Logo">
-                <span>Skrollify</span>
-                <span class="brand-badge">Mindful</span>
-            </a>
+<section class="hero" id="home">
+ <div class="wrap hero-in">
+  <div class="hero-t">
+   <span class="pill"><img src="assets/icons/seedling.webp" alt="" width="128" height="128" loading="lazy"> For short videos on Android</span>
+   <h1>Scroll less. <em>Smile more.</em></h1>
+   <p class="lead">Skrollify counts the short videos you watch, live, on top of Reels, Shorts, TikTok and Spotlight. Then it helps you stop while it still feels good.</p>
+   <div class="cta">
+    <a class="btn btn-g" href="https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.500 2.600c0-1 1-1.600 1.900-1.100l14 8.700c.9.500.9 1.900 0 2.400l-14 8.800c-.9.500-1.900-.1-1.900-1.100z"/></svg> Get it on Google Play</a>
+    <a class="btn btn-w" href="#how">See how it works</a>
+   </div>
+   <ul class="facts">
+    <li><img src="assets/icons/check_mark.webp" alt="" width="128" height="128" loading="lazy"> Free to download</li>
+    <li><img src="assets/icons/check_mark.webp" alt="" width="128" height="128" loading="lazy"> No ads in the app</li>
+    <li><img src="assets/icons/check_mark.webp" alt="" width="128" height="128" loading="lazy"> No account needed to count</li>
+   </ul>
+  </div>
 
-            <!-- Desktop Nav Menu: EXACT ORDER (Home, Showcase, Features, Legal, Contact Us) -->
-            <div class="nav-menu">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#showcase" class="nav-link">Showcase</a>
-                <a href="#features" class="nav-link">Features</a>
-                <a href="#legal" class="nav-link">Legal</a>
-                <a href="#contact" class="nav-link">Contact Us</a>
-                <a href="https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify" class="nav-btn" target="_blank" rel="noopener">
-                    <span>Get App</span>
-                    <span>↗</span>
-                </a>
-            </div>
-
-            <!-- Mobile Hamburger Toggle Button -->
-            <button class="hamburger-btn" id="menuToggle" aria-label="Toggle Navigation Menu">
-                <span id="menuIcon">☰</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Mobile Drawer Menu: EXACT ORDER (Home, Showcase, Features, Legal, Contact Us) -->
-    <div class="mobile-menu-overlay" id="mobileOverlay">
-        <div class="mobile-menu-drawer">
-            <a href="#home" class="nav-link active" onclick="closeMobileMenu()">Home</a>
-            <a href="#showcase" class="nav-link" onclick="closeMobileMenu()">Showcase</a>
-            <a href="#features" class="nav-link" onclick="closeMobileMenu()">Features</a>
-            <a href="#legal" class="nav-link" onclick="closeMobileMenu()">Legal</a>
-            <a href="#contact" class="nav-link" onclick="closeMobileMenu()">Contact Us</a>
-            <a href="https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify" class="nav-btn" target="_blank" rel="noopener" style="justify-content:center; margin-top:8px;" onclick="closeMobileMenu()">
-                <span>Get Skrollify on Google Play</span>
-                <span>↗</span>
-            </a>
-        </div>
+  <div class="demo" data-at="6" role="group" aria-label="Moving demo of the app">
+   <p class="sr">The demo shows short videos being swiped. Skrollify's emoji sits on top, counts each video, and looks more and more worried. At the daily limit of 10 videos, a card asks to stop for today.</p>
+   <div class="phone" aria-hidden="true"><i class="cam"></i><div class="scr">
+    <div class="reels">
+     <div class="reel"><svg viewBox="0 0 200 430" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="r1" x2="0" y2="1"><stop stop-color="#3C2A7D"/><stop offset=".33" stop-color="#C2497B"/><stop offset=".56" stop-color="#FFA45C"/></linearGradient><linearGradient id="r1b" x2="0" y2="1"><stop stop-color="#E8785F"/><stop offset="1" stop-color="#2B2360"/></linearGradient></defs><path fill="url(#r1)" d="M0 0h200v245H0z"/><circle cx="118" cy="214" r="37" fill="#FFE9A8"/><path fill="url(#r1b)" d="M0 240h200v190H0z"/><g fill="#FFE1A0"><rect x="84" y="250" width="68" height="4" rx="2"/><rect x="92" y="263" width="50" height="4" rx="2" opacity=".8"/><rect x="102" y="277" width="32" height="4" rx="2" opacity=".6"/><rect x="109" y="292" width="18" height="4" rx="2" opacity=".45"/></g><path fill="#22193F" d="M34 247h42l-7 12H42z"/><path fill="#FFF4E4" d="M54 196v47H30z"/><path fill="#F8C9A5" d="M57 206v37h18z"/></svg></div>
+     <div class="reel"><svg viewBox="0 0 200 430" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="r2" x2="0" y2="1"><stop stop-color="#0E1E45"/><stop offset=".6" stop-color="#3E6E9E"/><stop offset="1" stop-color="#8FC3C9"/></linearGradient></defs><path fill="url(#r2)" d="M0 0h200v430H0z"/><path fill="#FFF6D6" d="M150 55a23 23 0 1 1-26 32 20 20 0 0 0 26-32z"/><g fill="#fff"><circle cx="36" cy="58" r="1.600"/><circle cx="78" cy="34" r="1.200"/><circle cx="104" cy="92" r="1.500"/><circle cx="24" cy="120" r="1.200"/><circle cx="176" cy="132" r="1.500"/><circle cx="66" cy="142" r="1.100"/></g><path fill="#5E89AE" d="M-10 292 52 176l34 58 34-76 92 134z"/><path fill="#EAF4F7" d="m52 176 15 26-13 6-10-5-9 5zM120 158l19 28-14 7-9-7-10 5z"/><path fill="#1F4A5B" d="M0 286c40-22 74-14 104-4s66 6 96-12v160H0z"/><path fill="#F2A64B" d="m76 306 28-40 30 40z"/><path fill="#8A4B1E" d="m104 266 9 40H95z"/><path fill="#143642" d="M18 306l11-38 11 38zM160 300l12-44 12 44zM178 312l9-32 9 32z"/></svg></div>
+     <div class="reel"><svg viewBox="0 0 200 430" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="r3" x2="0" y2="1"><stop stop-color="#FF9E6B"/><stop offset="1" stop-color="#D84A6A"/></linearGradient></defs><path fill="url(#r3)" d="M0 0h200v430H0z"/><path fill="#7C2B4B" d="M0 292h200v138H0z"/><ellipse cx="100" cy="320" rx="78" ry="13" fill="#5C1D38"/><path fill="#F6F1E7" d="M30 226h140c0 50-28 90-70 90s-70-40-70-90z"/><path fill="#D8E9E4" d="M34 246h132l-3 12H37z"/><ellipse cx="100" cy="226" rx="70" ry="19" fill="#FFFaf0"/><ellipse cx="100" cy="227" rx="61" ry="14" fill="#C96A22"/><path fill="none" stroke="#FFE08A" stroke-width="4.500" stroke-linecap="round" d="M52 228c12-9 20 9 32 0s20 9 32 0 20 9 30 0M60 235c12-8 18 6 28 0s18 6 28 0 14 5 22 0"/><ellipse cx="78" cy="220" rx="15" ry="9" fill="#fff"/><circle cx="78" cy="220" r="6" fill="#FFB020"/><g fill="#4DA55A"><circle cx="120" cy="221" r="4"/><circle cx="131" cy="226" r="3"/><circle cx="111" cy="228" r="3"/></g><path stroke="#5B2B16" stroke-width="5" stroke-linecap="round" d="m122 214 58-66M132 217l58-58"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M72 190c-10-14 10-22 0-38M98 184c-10-14 10-22 0-38"/></g></svg></div>
+     <div class="reel"><svg viewBox="0 0 200 430" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="r4" x2="0" y2="1"><stop stop-color="#57B7E8"/><stop offset="1" stop-color="#D8F2F4"/></linearGradient></defs><path fill="url(#r4)" d="M0 0h200v430H0z"/><g fill="#fff" opacity=".9"><path d="M8 120a13 13 0 0 1 22-8 17 17 0 0 1 32 4 11 11 0 0 1 2 21H16a9 9 0 0 1-8-17zM128 64a12 12 0 0 1 20-7 15 15 0 0 1 28 4 10 10 0 0 1 1 18h-44a8 8 0 0 1-5-15z"/></g><path fill="#F0594A" d="M106 128c34 0 52 25 52 52 0 32-28 48-40 66H94c-12-18-40-34-40-66 0-27 18-52 52-52z"/><path fill="#FFD25E" d="M106 128c15 0 23 25 23 52 0 32-11 48-17 66h-12c-6-18-17-34-17-66 0-27 8-52 23-52z"/><path stroke="#7A4A22" stroke-width="2.500" d="m96 246 3 18M116 246l-3 18"/><rect x="94" y="263" width="24" height="17" rx="4" fill="#9A5B2A"/><path fill="#7CC38A" d="M0 336c50-34 90-26 120-12s54 8 80-6v112H0z"/><path fill="#4E9E6B" d="M0 372c44-20 84-14 116-4s58 4 84-8v70H0z"/></svg></div>
+     <div class="reel"><svg viewBox="0 0 200 430" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="r5" x2="0" y2="1"><stop stop-color="#8E7BE8"/><stop offset="1" stop-color="#F3B7D6"/></linearGradient></defs><path fill="url(#r5)" d="M0 0h200v430H0z"/><path fill="#F7EDE2" d="M0 318h200v112H0z"/><path fill="#F29B3C" d="M54 196c-4-26-2-46 4-58 13 5 24 14 31 24a70 70 0 0 1 26 0c7-10 18-19 31-24 6 12 8 32 4 58a58 58 0 0 1 8 30c0 32-26 50-56 50s-56-18-56-50a58 58 0 0 1 8-30z"/><path fill="#F9C79B" d="M62 150c8 4 14 10 19 17-6 3-11 7-15 12-4-10-5-20-4-29zM142 150c-8 4-14 10-19 17 6 3 11 7 15 12 4-10 5-20 4-29z"/><path fill="#FFF3E3" d="M102 226c16 0 27 9 27 23s-12 23-27 23-27-9-27-23 11-23 27-23z"/><g fill="#2A1C16"><ellipse cx="80" cy="214" rx="7.500" ry="10"/><ellipse cx="124" cy="214" rx="7.500" ry="10"/></g><g fill="#fff"><circle cx="83" cy="210" r="2.800"/><circle cx="127" cy="210" r="2.800"/></g><path fill="#E5697A" d="M95 235h14l-7 8z"/><path fill="none" stroke="#5B3420" stroke-width="3" stroke-linecap="round" d="M102 243c0 8-12 9-14 3M102 243c0 8 12 9 14 3M52 236l20 3M52 250l20-2M152 236l-20 3M152 250l-20-2"/><path fill="#F29B3C" d="M62 318c-6-30 10-52 40-52s46 22 40 52z"/><path fill="none" stroke="#C96F1C" stroke-width="5" stroke-linecap="round" d="M102 174v13M88 176l3 11M116 176l-3 11"/></svg></div>
     </div>
+    <div class="rail"><svg><use href="#i-like"/></svg><svg><use href="#i-talk"/></svg><svg><use href="#i-send"/></svg></div>
+    <div class="cap"><i></i><i></i><i></i></div>
+    <div class="emo"><span class="faces"><img data-f="joyful" src="assets/emoji/joyful.webp" alt="" width="200" height="200"><img data-f="happy" src="assets/emoji/happy.webp" alt="" width="200" height="200"><img data-f="steady" src="assets/emoji/steady.webp" alt="" width="200" height="200"><img class="on" data-f="worried" src="assets/emoji/worried.webp" alt="" width="200" height="200"><img data-f="weeping" src="assets/emoji/weeping.webp" alt="" width="200" height="200"><img data-f="angry" src="assets/emoji/angry.webp" alt="" width="200" height="200"></span><b>6</b></div>
+    <div class="say on">My smile is fading. Can you feel it too?</div>
+    <div class="stop"><div><img src="assets/mood/female_a_mild_sad.webp" alt="" width="480" height="480"><time>00:15</time><strong>That's your limit for today</strong><span class="w">Please wait…</span><span class="x">Stop for today</span></div></div>
+   </div></div>
+   <div class="goal" aria-hidden="true"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44" pathLength="100" style="stroke:#F5A524"/></svg><b><span>6</span><small>/ 10</small></b></div><span>60% of your limit</span></div>
+   <div class="buddy" aria-hidden="true"><span class="faces"><img data-f="happy" src="assets/mood/female_a_happy.webp" alt="" width="480" height="480"><img data-f="normal" class="on" src="assets/mood/female_a_normal.webp" alt="" width="480" height="480"><img data-f="mild_sad" src="assets/mood/female_a_mild_sad.webp" alt="" width="480" height="480"></span></div>
+   <button class="play" type="button" hidden aria-label="Pause the demo"><svg class="i-pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M6 2.500 21 12 6 21.500z"/></svg></button>
+  </div>
+ </div>
+</section>
 
-    <!-- 1. Home Section (#home) -->
-    <section class="hero" id="home">
-        <div class="hero-badge">
-            <span>🌿</span>
-            <span>Android Digital Wellbeing & Short-Video Companion</span>
-        </div>
-        <h1>
-            Break Doomscrolling.<br>
-            <span class="gradient">Reclaim Your Mind.</span>
-        </h1>
-        <p class="lead">
-            Skrollify brings living 2.5D emotional companions, real-time floating reel HUD counter overlays, 
-            and mindful exit controls to Instagram Reels, TikTok, YouTube Shorts, and Snapchat Spotlight.
-        </p>
-        <div class="hero-actions">
-            <a href="https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify" class="btn-primary" target="_blank" rel="noopener">
-                <span>Get Skrollify on Google Play</span>
-                <span>↗</span>
-            </a>
-            <a href="#legal" class="btn-secondary">
-                <span>Explore Legal Suite & Privacy</span>
-                <span>↓</span>
-            </a>
-        </div>
-    </section>
+<section class="strip" id="counts">
+ <div class="wrap">
+  <h2>It counts in 8 apps</h2>
+  <ul class="apps" data-rv>
+   <li><svg class="logo" aria-hidden="true"><use href="#a-instagram"/></svg> Instagram Reels</li>
+   <li><svg class="logo" aria-hidden="true"><use href="#a-youtube"/></svg> YouTube Shorts</li>
+   <li><svg class="logo" aria-hidden="true"><use href="#a-tiktok"/></svg> TikTok</li>
+   <li><svg class="logo" aria-hidden="true"><use href="#a-facebook"/></svg> Facebook Reels</li>
+   <li><svg class="logo" aria-hidden="true"><use href="#a-snapchat"/></svg> Snapchat Spotlight</li>
+   <li><svg class="logo" aria-hidden="true"><use href="#a-instagram_lite"/></svg> Instagram Lite</li>
+   <li><svg class="logo" aria-hidden="true"><use href="#a-facebook_lite"/></svg> Facebook Lite</li>
+   <li><svg class="logo" aria-hidden="true"><use href="#a-tiktok_lite"/></svg> TikTok Lite</li>
+  </ul>
+  <div class="out" data-rv><h3><img src="assets/icons/prohibited.webp" alt="" width="128" height="128" loading="lazy"> Not counted</h3><ul><li>Posts and photos in your feed</li><li>Stories</li><li>Chats and messages</li><li>Long YouTube videos</li><li>Ads marked "Ad" or "Sponsored"</li></ul></div>
+ </div>
+</section>
 
-    <!-- 2. Showcase Section (#showcase) -->
-    <section class="showcase-section" id="showcase">
-        <div class="showcase-header">
-            <h2 class="showcase-title">Designed for Real Mindfulness</h2>
-            <p class="showcase-subtitle">Static, clean, and touch-swipeable. See Skrollify in action:</p>
-        </div>
+<section class="alt" id="how">
+ <div class="wrap">
+  <div class="sec-h"><h2>Three steps, then just scroll</h2></div>
+  <ol class="grid g3 steps">
+   <li class="card" data-rv><span class="tile"><img src="assets/icons/bullseye.webp" alt="" width="128" height="128" loading="lazy"></span><div><h3>Pick your daily limit</h3><p class="txt">From 10 to 200 videos a day. It starts at 150, and you can change it any time.</p></div></li>
+   <li class="card" data-rv><span class="tile t-a"><img src="assets/icons/mobile_phone.webp" alt="" width="128" height="128" loading="lazy"></span><div><h3>Scroll like always</h3><p class="txt">A small emoji sits on top of the video and counts. A video counts when you stop on it, not when you only peek at it.</p></div></li>
+   <li class="card" data-rv><span class="tile t-v"><img src="assets/icons/waving_hand.webp" alt="" width="128" height="128" loading="lazy"></span><div><h3>Stop while it feels good</h3><p class="txt">The emoji gets worried, talks to you, and at your limit a card asks if that was enough for today.</p></div></li>
+  </ol>
+ </div>
+</section>
 
-        <div class="showcase-nav-pills">
-            <button class="showcase-nav-pill active" onclick="scrollShowcaseTo(0)">1. Daily Companion</button>
-            <button class="showcase-nav-pill" onclick="scrollShowcaseTo(1)">2. Live Floating HUD</button>
-            <button class="showcase-nav-pill" onclick="scrollShowcaseTo(2)">3. Feed Controls</button>
-        </div>
+<section id="features">
+ <div class="wrap">
+  <div class="sec-h"><h2>It feels every scroll with you</h2><p>Small, friendly things that make you notice, long before the evening is gone.</p></div>
+  <div class="bento">
 
-        <div class="showcase-slider-wrapper">
-            <div class="showcase-grid" id="showcaseGrid">
-                <!-- Screen 1: Home Companion -->
-                <div class="phone-card" id="card-0">
-                    <div class="phone-frame">
-                        <div class="camera-notch"><div class="camera-lens"></div></div>
-                        <div class="screen-container">
-                            <img src="assets/screen_home_hd.webp" alt="Skrollify Daily Companion Home Screen" class="screen-img">
-                        </div>
-                    </div>
-                    <div class="phone-label">
-                        <span class="phone-label-tag">🌿 2.5D Living Companion</span>
-                        <p class="phone-label-desc">Daily 111 / 150 scrolls ring, emotional shifts & per-app stats</p>
-                    </div>
-                </div>
-
-                <!-- Screen 2: Real Floating HUD over Short Video Feed -->
-                <div class="phone-card hero-card" id="card-1">
-                    <div class="phone-frame">
-                        <div class="camera-notch"><div class="camera-lens"></div></div>
-                        <div class="screen-container">
-                            <img src="assets/screen_hud_hd.webp" alt="Skrollify Real-Time Floating HUD Overlay on Short Video" class="screen-img">
-                        </div>
-                    </div>
-                    <div class="phone-label">
-                        <span class="phone-label-tag">⚡ Live Top Floating HUD</span>
-                        <p class="phone-label-desc">Exhausted decaying face alert & live counter (150) right over Reels</p>
-                    </div>
-                </div>
-
-                <!-- Screen 3: Scroll Control & Blocker -->
-                <div class="phone-card" id="card-2">
-                    <div class="phone-frame">
-                        <div class="camera-notch"><div class="camera-lens"></div></div>
-                        <div class="screen-container">
-                            <img src="assets/screen_control_hd.webp" alt="Skrollify Smart Break and Scroll Control Screen" class="screen-img">
-                        </div>
-                    </div>
-                    <div class="phone-label">
-                        <span class="phone-label-tag">🛡️ Smart Break & Strict Block</span>
-                        <p class="phone-label-desc">Auto-exit short videos while keeping chats, feeds & searches open</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="swipe-hint" id="swipeHint">👉 Screen 1 of 3 (Daily Companion)</div>
-            <div class="carousel-dots">
-                <button class="carousel-dot active" onclick="scrollShowcaseTo(0)" aria-label="Screen 1"></button>
-                <button class="carousel-dot" onclick="scrollShowcaseTo(1)" aria-label="Screen 2"></button>
-                <button class="carousel-dot" onclick="scrollShowcaseTo(2)" aria-label="Screen 3"></button>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. Features Section (#features) -->
-    <section class="features-section" id="features">
-        <div class="section-header">
-            <span class="section-badge">Mindful Architecture</span>
-            <h2 class="section-title">Built Different from Other Blockers</h2>
-            <p class="section-desc">We don't shame you or lock down your whole phone. Skrollify brings awareness right to where dopamine traps happen.</p>
-        </div>
-
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <h3>Real-Time Scroll Counting</h3>
-                <p>Precise vertical swipe detection across Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight via Android's local AccessibilityService API.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🎭</div>
-                <h3>Living 2.5D Companions</h3>
-                <p>Your companion stays vibrant and energized when mindful, gradually tiring and decaying as doomscrolling persists to visually mirror mental fatigue.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">⏳</div>
-                <h3>Smart Breaks & Auto-Exit</h3>
-                <p>Take a 5-minute breather every 10 videos, or enable Auto-Exit to instantly deflect short-video loops back to your personal messages.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🔒</div>
-                <h3>Your Reel Data Stays on Your Phone</h3>
-                <p>Accessibility events and scroll metrics are processed locally on your device. Accounts and squads are 100% optional — if you sign in, only daily totals sync to Firebase for squad leaderboards. Screen-color sampling for companion covers is held in temporary memory only and never saved or sent.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. Legal Center (#legal) -->
-    <section class="legal-section" id="legal">
-        <div class="legal-container">
-            <div class="legal-header">
-                <span class="section-badge">Compliance & Rights</span>
-                <h2 class="section-title">Legal & Privacy Center</h2>
-                <p class="section-desc">Complete transparency. Explore our comprehensive policies below or access standalone official pages.</p>
-            </div>
-
-            <div class="legal-tabs-nav">
-                <button class="legal-tab-btn active" onclick="switchLegalTab('privacy', this)">
-                    <span>🔒</span>
-                    <span>Privacy Policy</span>
-                </button>
-                <button class="legal-tab-btn" onclick="switchLegalTab('terms', this)">
-                    <span>📜</span>
-                    <span>Terms & Conditions</span>
-                </button>
-                <button class="legal-tab-btn" onclick="switchLegalTab('refund', this)">
-                    <span>💳</span>
-                    <span>Refund Policy</span>
-                </button>
-            </div>
-
-            <!-- Tab 1: Privacy Policy -->
-            <div class="legal-tab-pane active" id="pane-privacy">
-                <div class="legal-pane-topbar">
-                    <div class="legal-pane-info">
-                        <h2>Privacy Policy</h2>
-                        <p>Skrollify (<code>com.ayanhaider.skrollify</code>) · Effective Date: December 21, 2026</p>
-                    </div>
-                    <a href="privacy.html" class="btn-standalone-link" target="_blank">
-                        <span>Open Dedicated Page</span>
-                        <span>↗</span>
-                    </a>
-                </div>
-                <div class="legal-content">
-                    
-    <div class="app-id-banner">
-        <span>Application ID: <code>com.ayanhaider.skrollify</code></span>
-        <span>Effective Date: December 21, 2026</span>
-    </div>
-
-    <div class="highlight-box">
-        <h3>Privacy at a Glance</h3>
-        <p>Skrollify is designed with a privacy-first foundation. Your short-video scroll metrics, timer thresholds, and living companion states are processed locally on your device. We do NOT record your screen, capture keystrokes, listen to audio, or sell personal data to third parties. Cloud accounts and friend squads are 100% optional.</p>
-    </div>
-
-    <h2>1. Introduction</h2>
-    <p>This Privacy Policy explains how Skrollify ("we", "us", or "our"), developed by Ayan Haider, collects, uses, processes, and safeguards information when you use the Skrollify Android mobile application (the "Application" or "App") and the website located at <code>https://skrollify.com</code>.</p>
-    <p>Please read this policy carefully. If you do not agree with the terms of this Privacy Policy, please do not access or use the Application. By enabling Skrollify's digital wellbeing features, you consent to the practices described herein.</p>
-
-    <h2>2. AccessibilityService API Disclosure (Mandatory Google Play Compliance)</h2>
-    <p>To deliver real-time mindful scroll counting and automated feed break enforcement, Skrollify requires the Android <strong>AccessibilityService API</strong> (<code>android.permission.BIND_ACCESSIBILITY_SERVICE</code>). In accordance with Google Play Developer Program Policies, we declare the following with complete transparency:</p>
-    <ul>
-        <li><strong>Specific Purpose:</strong> The AccessibilityService is utilized exclusively to detect vertical scroll gestures, window transitions, and short-video container state changes within designated target applications (Instagram Reels, YouTube Shorts, TikTok, Snapchat Spotlight, and Facebook Reels, including the Lite versions of Instagram, TikTok and Facebook).</li>
-        <li><strong>Strictly Local Event Evaluation:</strong> All accessibility event processing (evaluating view resource IDs, scroll positions, and window content changes) occurs entirely on your physical device in volatile system memory.</li>
-        <li><strong>NO Surveillance or Media Capture:</strong> Skrollify does NOT record, stream, capture, or transmit screenshots, video feeds, camera images, or microphone audio.</li>
-        <li><strong>NO Keystroke or Input Interception:</strong> The service does NOT observe, monitor, or record personal typing, passwords, messages, credit card numbers, or interactive input fields.</li>
-        <li><strong>NO Remote Accessibility Data Exfiltration:</strong> Accessibility event metadata is never transmitted to our servers or third-party analytical platforms. It is processed in real time and immediately discarded after incrementing your local counter.</li>
-        <li><strong>User-Controlled Permission:</strong> The Accessibility permission is entirely voluntary and must be explicitly enabled by you through Android System Settings. You can revoke it at any time.</li>
+   <article class="card s4" data-rv>
+    <div class="bh"><span class="tile t-a"><img src="assets/icons/smile.webp" alt="" width="128" height="128" loading="lazy"></span><h3>An emoji that counts and talks</h3></div>
+    <p>Its face follows your day. At 30%, 60% and 90% of your limit it says something, like a friend would.</p>
+    <ul class="ladder show">
+     <li style="--n:0"><img src="assets/emoji/joyful.webp" alt="" width="200" height="200" loading="lazy">Fresh start</li>
+     <li style="--n:1"><img src="assets/emoji/happy.webp" alt="" width="200" height="200" loading="lazy">From 20%</li>
+     <li style="--n:2"><img src="assets/emoji/steady.webp" alt="" width="200" height="200" loading="lazy">From 33%</li>
+     <li style="--n:3"><img src="assets/emoji/worried.webp" alt="" width="200" height="200" loading="lazy">From 60%</li>
+     <li style="--n:4"><img src="assets/emoji/weeping.webp" alt="" width="200" height="200" loading="lazy">From 80%</li>
+     <li style="--n:5"><img src="assets/emoji/angry.webp" alt="" width="200" height="200" loading="lazy">Limit reached</li>
     </ul>
-
-    <h2>3. Information We Collect and Lawful Basis (GDPR / CCPA)</h2>
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Category of Data</th>
-                    <th>Data Elements</th>
-                    <th>Primary Purpose</th>
-                    <th>Storage Location & Lawful Basis</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Short-Video & Screen Time Metrics</strong></td>
-                    <td>Daily reel count, vertical swipe tallies, smart break intervals, active app package name.</td>
-                    <td>Provide mindful usage tracking, animate 2.5D companion emotions, and enforce user limits.</td>
-                    <td>On your device. If you sign in, your daily counts are also backed up to your account (see "Optional Account"). Lawful basis: Performance of contract.</td>
-                </tr>
-                <tr>
-                    <td><strong>App Screen Time (Usage Access)</strong></td>
-                    <td>How long each app you choose to track (the supported short-video apps, WhatsApp, Reddit, LinkedIn) was open on your screen, as Android reports it. Only after you allow Usage access in Android settings.</td>
-                    <td>Show each app's screen time in the Report screen.</td>
-                    <td>Read on your device when you open the Report. Never saved to our servers and never uploaded. You can turn Usage access off at any time. Lawful basis: User Consent.</td>
-                </tr>
-                <tr>
-                    <td><strong>Optional Account & Squad Data</strong></td>
-                    <td>Email address, display name, avatar settings, daily scroll counts and time in short videos for each app, daily limit, tracked apps, streak, groups you joined, and whether you have Premium (only if signed in).</td>
-                    <td>Sign you in, back up your progress so you can restore it, and run the friend group leaderboards.</td>
-                    <td>Google Cloud Firebase Firestore (encrypted TLS/AES-256). Lawful basis: User Consent.</td>
-                </tr>
-                <tr>
-                    <td><strong>Purchases & Subscriptions</strong></td>
-                    <td>Google Play Order ID, product SKU, purchase token, subscription status.</td>
-                    <td>Unlock Premium features and support app development.</td>
-                    <td>Google Play Billing Library / Local verification cache. Lawful basis: Contract fulfillment.</td>
-                </tr>
-                <tr>
-                    <td><strong>Anonymized Diagnostics</strong></td>
-                    <td>Android OS version, device model, anonymized crash stack traces.</td>
-                    <td>Identify and fix bugs, resolve ANRs, and optimize rendering performance.</td>
-                    <td>Google Play Console crash reports. Lawful basis: Legitimate interest.</td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="bubs">
+     <div><b>At 30%</b><p class="bub">One more video, or a hug for someone you love?</p></div>
+     <div><b>At 60%</b><p class="bub">My smile is fading. Can you feel it too?</p></div>
+     <div><b>At 90%</b><p class="bub">I'm crying! Look at my face!</p></div>
     </div>
+   </article>
 
-    <h2>4. Optional Firebase Cloud Account & Friend Squads</h2>
-    <p>Creating an account in Skrollify is completely optional. You can enjoy all core tracking, companion animations, and blocking features anonymously without registering.</p>
-    <p>If you choose to create an account (with Google Sign-In, or with your email and a password):</p>
-    <ul>
-        <li>We store your email address, display name, avatar settings, daily scroll counts and time in short videos for each app, daily limit, tracked apps, streak, joined groups, and Premium status in Google Cloud Firebase. Members of a group you join see only your name, your daily count and your streak.</li>
-        <li>We do NOT store your contacts, browsing history, or detailed timestamps of specific videos watched.</li>
-        <li>You can delete your account and all associated cloud data at any time directly in the app or via our <a href="delete-account.html" style="color:var(--emerald-dark); font-weight:800;">Account Deletion Page</a>.</li>
-    </ul>
-
-    <h2>5. In-App Purchases & Google Play Billing</h2>
-    <p>All financial transactions, including subscriptions, are processed through Google Play In-App Billing APIs. Skrollify does NOT collect, process, or store credit card numbers, bank accounts, or billing addresses. Payment processing is governed by Google Play's Terms of Service and Privacy Policy.</p>
-
-    <h2>6. Data Retention and Account Deletion</h2>
-    <p>We believe you should have complete control over your data:</p>
-    <ul>
-        <li><strong>Local Data:</strong> All local scroll logs and settings are permanently erased when you clear app data in Android Settings or uninstall the Application.</li>
-        <li><strong>Cloud Account Deletion:</strong> You can delete your Firebase account and squad records instantly inside the app by going to Profile > Settings > Delete Account, or by submitting a deletion request at <a href="delete-account.html" style="color:var(--emerald-dark); font-weight:800;">https://skrollify.com/delete-account</a>. All cloud records are permanently purged within 48 business hours.</li>
-    </ul>
-
-    <h2>7. Children's Privacy (COPPA & GDPR-K Compliance)</h2>
-    <p>Skrollify is designed as a productivity utility for general audiences aged 13 and older (or 16 in the European Union). We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided personal information without parental consent, please contact us immediately at <code>support@skrollify.com</code> so we can promptly delete the data.</p>
-
-    <h2>8. Contact Us</h2>
-    <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact:</p>
-    <p><strong>Developer:</strong> Ayan Haider<br>
-    <strong>Official Support Email:</strong> <a href="mailto:support@skrollify.com" style="color:var(--emerald-dark); font-weight:800;">support@skrollify.com</a><br>
-    <strong>Website:</strong> <a href="https://skrollify.com" style="color:var(--emerald-dark); font-weight:800;">https://skrollify.com</a></p>
-    <p>We aim to respond to all privacy and compliance inquiries within 24–48 business hours.</p>
-
-                </div>
-            </div>
-
-            <!-- Tab 2: Terms & Conditions -->
-            <div class="legal-tab-pane" id="pane-terms">
-                <div class="legal-pane-topbar">
-                    <div class="legal-pane-info">
-                        <h2>Terms & Conditions</h2>
-                        <p>Skrollify (<code>com.ayanhaider.skrollify</code>) · Effective Date: December 21, 2026</p>
-                    </div>
-                    <a href="terms.html" class="btn-standalone-link" target="_blank">
-                        <span>Open Dedicated Page</span>
-                        <span>↗</span>
-                    </a>
-                </div>
-                <div class="legal-content">
-                    
-    <div class="app-id-banner">
-        <span>Application: <code>com.ayanhaider.skrollify</code></span>
-        <span>Effective Date: December 21, 2026</span>
+   <article class="card s2" data-rv>
+    <div class="bh"><span class="tile t-v"><img src="assets/icons/heart.webp" alt="" width="128" height="128" loading="lazy"></span><h3>A companion you design</h3></div>
+    <p>Choose skin tone, hair and glasses. Drag to see how a day of scrolling feels.</p>
+    <div class="sl show">
+     <div class="stage"><span class="faces"><img data-f="happy" class="on" src="assets/mood/male_a_happy.webp" alt="" width="480" height="480" loading="lazy"><img data-f="normal" src="assets/mood/male_a_normal.webp" alt="" width="480" height="480" loading="lazy"><img data-f="mild_sad" src="assets/mood/male_a_mild_sad.webp" alt="" width="480" height="480" loading="lazy"><img data-f="sad" src="assets/mood/male_a_sad.webp" alt="" width="480" height="480" loading="lazy"><img data-f="exhausted" src="assets/mood/male_a_exhausted.webp" alt="" width="480" height="480" loading="lazy"></span></div>
+     <label class="sr" for="mood">Videos watched today</label>
+     <input type="range" id="mood" min="0" max="225" value="24">
+     <output id="mood-out" for="mood">24 of 150 videos: Within daily goal</output>
     </div>
+   </article>
 
-    <h2>1. Acceptance of Terms</h2>
-    <p>By downloading, installing, accessing, or using Skrollify ("Application"), developed by Ayan Haider, you agree to be bound by these Terms and Conditions ("Terms"). If you do not agree, do not install or use the Application.</p>
+   <article class="card s2" data-rv>
+    <div class="bh"><span class="tile"><img src="assets/icons/locked.webp" alt="" width="128" height="128" loading="lazy"></span><h3>Daily Limit Lock</h3></div>
+    <p>At your limit, short videos go behind a waiting card. Wait a moment for 10 more, or stop for today.</p>
+    <div class="lockc show" aria-hidden="true"><div><img src="assets/mood/female_a_mild_sad.webp" alt="" width="480" height="480" loading="lazy"><b>00:10</b><strong>That's your limit for today</strong><span>Please wait…</span><span>Stop for today</span></div></div>
+   </article>
 
-    <h2>2. License Grant & Permitted Use</h2>
-    <p>Subject to these Terms, we grant you a limited, personal, non-exclusive, non-transferable, revocable license to download, install, and use Skrollify on Android devices that you own or control, strictly for personal, non-commercial digital wellbeing and productivity purposes.</p>
-
-    <h2>3. Accessibility Service Usage & Consent</h2>
-    <p>To count short-video scrolls and provide mindful feed intervention, the Application utilizes Android's AccessibilityService API. By granting Accessibility permission, you expressly acknowledge and consent to local evaluation of vertical scroll gestures within supported video applications. You may revoke this permission at any time in Android System Settings.</p>
-    <p>The Application may also ask for Usage Access (to show each app's screen time in your Report), for permission to display over other apps (for the floating emoji and the break cards), and for notifications. Each of these is your choice, and you can turn it off at any time in Android System Settings. A feature that needs a permission does not work without it.</p>
-
-    <h2>4. Subscriptions & Payments</h2>
-    <p>Skrollify is free to download and use. Skrollify Premium (Pro) is an optional subscription, billed monthly or annually through Google Play. It unlocks Scroll Control (Smart Break, Auto-Exit and Block Apps), Weekly Insights & Trends, and more friend groups.</p>
-    <ul>
-        <li><strong>Price:</strong> Google Play shows the price for your country before you pay. Prices can differ between countries.</li>
-        <li><strong>Billing:</strong> Payments are billed to your Google Play account upon purchase confirmation.</li>
-        <li><strong>Automatic Renewal:</strong> Subscriptions automatically renew unless canceled at least 24 hours prior to the end of the current billing cycle.</li>
-        <li><strong>Managing Subscriptions:</strong> You can manage or cancel your subscription at any time in the Google Play Store app under Payments & Subscriptions. Uninstalling the Application or deleting your Skrollify account does not cancel a subscription.</li>
-    </ul>
-
-    <h2>5. Limits, Breaks & Waiting Times</h2>
-    <p>Some features are made to be hard to switch off, because that is how they help you. When you turn on a Smart Break, Auto-Exit, Block Apps or the Daily Limit Lock, the Application may cover or close short videos, and may ask you to wait or to pass a short quiz before the feature turns off. You can always stop these features by turning off the Application's permissions in Android System Settings or by uninstalling it.</p>
-
-    <h2>6. Accounts & Friend Groups</h2>
-    <p>An account is optional. If you join a friend group, its members can see your name, your daily scroll count and your streak. Please choose a name that is not offensive and does not pretend to be someone else, and share a group code only with people you want in the group. You can leave a group or delete your account at any time.</p>
-
-    <h2>7. Intellectual Property</h2>
-    <p>All rights, title, and interest in and to Skrollify, including but not limited to the living 2.5D companion artwork, mascots, user interface designs, logos, animations, code, and documentation, are the exclusive intellectual property of Ayan Haider, protected by international copyright and intellectual property laws.</p>
-
-    <h2>8. Disclaimer of Warranties</h2>
-    <p>The Application is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, whether express or implied. While we strive to maintain uninterrupted tracking across third-party apps, we do not warrant that third-party video apps will not update their layouts or interfere with event detection.</p>
-    <p>Scroll counts, screen times and streaks are there to help you notice your habits. They can be incomplete or slightly wrong, for example after another app changes its layout. Skrollify is not medical or psychological advice.</p>
-
-    <h2>9. Limitation of Liability</h2>
-    <p>To the maximum extent permitted by applicable law, in no event shall the developer be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use or inability to use the Application.</p>
-
-    <h2>10. Governing Law & Contact</h2>
-    <p>These Terms shall be governed by and construed in accordance with applicable laws. For questions regarding these Terms, contact us at <a href="mailto:support@skrollify.com" style="color:var(--emerald-dark); font-weight:800;">support@skrollify.com</a>.</p>
-
-                </div>
-            </div>
-
-            <!-- Tab 3: Refund Policy -->
-            <div class="legal-tab-pane" id="pane-refund">
-                <div class="legal-pane-topbar">
-                    <div class="legal-pane-info">
-                        <h2>Refund Policy</h2>
-                        <p>Skrollify (<code>com.ayanhaider.skrollify</code>) · Effective Date: November 24, 2026</p>
-                    </div>
-                    <a href="refund.html" class="btn-standalone-link" target="_blank">
-                        <span>Open Dedicated Page</span>
-                        <span>↗</span>
-                    </a>
-                </div>
-                <div class="legal-content">
-                    
-    <div class="app-id-banner">
-        <span>Application: <code>com.ayanhaider.skrollify</code></span>
-        <span>Effective Date: November 24, 2026</span>
+   <article class="card s2" data-rv>
+    <div class="bh"><span class="tile t-b"><img src="assets/icons/bar_chart.webp" alt="" width="128" height="128" loading="lazy"></span><h3>A report you get at a glance</h3></div>
+    <p>Videos per app, day by day, and how long each app was open.</p>
+    <div class="rows show" aria-hidden="true">
+     <div class="sum"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44" pathLength="100" style="stroke-dashoffset:65"/></svg><b><span>53</span><small>/ 150</small></b></div><span class="fl"><img src="assets/icons/fire.webp" alt="" width="128" height="128" loading="lazy"> 35%<small>of daily goal</small></span></div>
+     <div class="row"><svg class="logo" aria-hidden="true"><use href="#a-instagram"/></svg><span>Instagram <em>46 min</em></span><b>31</b><span class="bar" style="--w:72%;--c:#E8489B"><i></i></span></div>
+     <div class="row"><svg class="logo" aria-hidden="true"><use href="#a-tiktok"/></svg><span>TikTok <em>21 min</em></span><b>12</b><span class="bar" style="--w:28%;--c:#0FA3B1"><i></i></span></div>
+     <div class="row"><svg class="logo" aria-hidden="true"><use href="#a-youtube"/></svg><span>YouTube <em>14 min</em></span><b>7</b><span class="bar" style="--w:16%;--c:#E5332A"><i></i></span></div>
+     <div class="row"><svg class="logo" aria-hidden="true"><use href="#a-snapchat"/></svg><span>Snapchat <em>5 min</em></span><b>3</b><span class="bar" style="--w:7%;--c:#E3C400"><i></i></span></div>
     </div>
+   </article>
 
-    <h2>1. Overview</h2>
-    <p>Thank you for supporting Skrollify. We are committed to complete transparency regarding in-app purchases and subscriptions. Because all purchases are processed through Google Play, refund requests are primarily handled via Google Play's standardized billing systems.</p>
+   <article class="card s2" data-rv>
+    <div class="bh"><span class="tile t-a"><img src="assets/icons/fire.webp" alt="" width="128" height="128" loading="lazy"></span><h3>A streak worth keeping</h3></div>
+    <p>Each day within your limit adds one. One missed day a month is forgiven. The streak comes with a free account.</p>
+    <div class="show stk" aria-hidden="true">
+     <div class="fire"><img src="assets/icons/fire.webp" alt="" width="128" height="128" loading="lazy"><span>12 days<small>Best: 21</small></span></div>
+     <div class="week"><span>Mon<i style="--n:0"><img src="assets/icons/fire.webp" alt="" width="128" height="128" loading="lazy"></i></span><span>Tue<i style="--n:1"><img src="assets/icons/fire.webp" alt="" width="128" height="128" loading="lazy"></i></span><span>Wed<i style="--n:2"><img src="assets/icons/fire.webp" alt="" width="128" height="128" loading="lazy"></i></span><span>Thu<i class="sh" style="--n:3"><img src="assets/icons/shield.webp" alt="" width="128" height="128" loading="lazy"></i></span><span>Fri<i style="--n:4"><img src="assets/icons/fire.webp" alt="" width="128" height="128" loading="lazy"></i></span><span>Sat<i style="--n:5"><img src="assets/icons/fire.webp" alt="" width="128" height="128" loading="lazy"></i></span><span>Sun<i style="--n:6"><img src="assets/icons/fire.webp" alt="" width="128" height="128" loading="lazy"></i></span></div>
+     <p class="hint"><img src="assets/icons/bullseye.webp" alt="" width="128" height="128" loading="lazy"> Stay at 150 scrolls or fewer today to keep it going.</p>
+     <p class="hint hb"><img src="assets/icons/shield.webp" alt="" width="128" height="128" loading="lazy"> Thursday was a miss, and it was forgiven.</p>
+    </div>
+   </article>
 
-    <h2>2. Google Play 48-Hour Automated Refund Window</h2>
-    <p>If less than 48 hours have passed since your purchase or renewal, you can request a direct, automated refund directly through Google Play:</p>
-    <ol>
-        <li>Go to <a href="https://play.google.com/store/account/orderhistory" target="_blank" rel="noopener" style="color:var(--emerald-dark); font-weight:800;">Google Play Order History</a> on your browser or open the Google Play Store app.</li>
-        <li>Find the Skrollify order you wish to refund.</li>
-        <li>Select <strong>Request a refund</strong> or <strong>Report a problem</strong>.</li>
-        <li>Complete the short form and indicate your reason. Google typically renders a decision within 15 minutes to 4 business days.</li>
-    </ol>
+   <article class="card s3" data-rv>
+    <div class="bh"><span class="tile t-v"><img src="assets/icons/people.webp" alt="" width="128" height="128" loading="lazy"></span><h3>Friends, and the lowest score wins</h3></div>
+    <p>Make a group with up to 20 people. Whoever scrolls the least is number 1, and every midnight a new race starts.</p>
+    <div class="podium show" aria-hidden="true">
+     <div class="pd" style="--a:#1E9E6C;--m:#B9C2CF;--g:linear-gradient(#B9C1CC,#8A94A3);--h:64px;--d:.15s"><span class="av">S</span><span>Sara</span><em>18 scrolls</em><span class="st">2</span></div>
+     <div class="pd" style="--a:#5B5BD6;--m:#F0B93A;--g:linear-gradient(#F3BC3C,#D08F10);--h:92px;--d:0s"><img class="cr" src="assets/icons/crown.webp" alt="" width="128" height="128" loading="lazy"><span class="av">A</span><span>Ali</span><em>8 scrolls</em><span class="st">1</span></div>
+     <div class="pd" style="--a:#D9437F;--m:#DE9A66;--g:linear-gradient(#DE9364,#B9683A);--h:44px;--d:.3s"><span class="av">M</span><span>Maya</span><em>31 scrolls</em><span class="st">3</span></div>
+    </div>
+    <div class="r4" aria-hidden="true"><i>4</i><span class="av">H</span><span>Hamza</span><b>46 <em>scrolls</em></b></div>
+    <p class="hint hb"><img src="assets/icons/trophy.webp" alt="" width="128" height="128" loading="lazy"> Share yesterday's leaderboard as a picture, or invite a friend with a code.</p>
+   </article>
 
-    <h2>3. 14-Day Developer Refund Guarantee</h2>
-    <p>If Google's 48-hour automated window has elapsed, we offer a voluntary <strong>14-day direct developer refund guarantee</strong> for persistent technical defects, duplicate charges, or accidental billing renewals:</p>
+   <article class="card s3" data-rv>
+    <div class="bh"><span class="tile t-b"><img src="assets/icons/mobile_phone.webp" alt="" width="128" height="128" loading="lazy"></span><h3>Widgets for your home screen</h3></div>
+    <p>See today's number before you open anything. Mood, Ring and Today are free, Week comes with Premium.</p>
+    <div class="wid show">
+     <img style="--n:0" src="assets/widgets/mood.webp" alt="Mood widget: 86 scrolls today, 64 left" width="504" height="504" loading="lazy">
+     <img style="--n:1" src="assets/widgets/ring.webp" alt="Ring widget: 86 of 150" width="504" height="504" loading="lazy">
+     <img class="wide" style="--n:2" src="assets/widgets/week.webp" alt="Week widget: the last 7 days as bars" width="560" height="272" loading="lazy">
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="showcase">
+ <div class="wrap"><div class="sec-h"><h2>See it before you get it</h2><p>The app as it looks today. Swipe through.</p></div></div>
+ <div class="rail-p" role="group" aria-label="App screens">
+  <figure class="shot"><div class="phone"><i class="cam"></i><div class="scr"><i class="sb">10:24</i><img src="assets/screens/home.webp" alt="Home screen: a smiling companion, 18 of 150 scrolls today and a 12 day streak" width="560" height="901" loading="lazy"><div class="tray"><span><svg class="logo" aria-hidden="true"><use href="#a-instagram"/></svg>9</span><span><svg class="logo" aria-hidden="true"><use href="#a-youtube"/></svg>5</span><span><svg class="logo" aria-hidden="true"><use href="#a-tiktok"/></svg>4</span></div><div class="nb"><img src="assets/screens/nav_home.webp" alt="" width="560" height="104" loading="lazy"></div></div></div><figcaption><b>Home</b>Your companion and your day.</figcaption></figure>
+  <figure class="shot"><div class="phone"><i class="cam"></i><div class="scr"><i class="sb">10:24</i><img src="assets/screens/friends.webp" alt="Friends screen: today's leaderboard of a group with a gold, silver and bronze podium" width="560" height="929" loading="lazy"><div class="nb"><img src="assets/screens/nav_friends.webp" alt="" width="560" height="104" loading="lazy"></div></div></div><figcaption><b>Friends</b>Fewest scrolls is number 1.</figcaption></figure>
+  <figure class="shot"><div class="phone"><i class="cam"></i><div class="scr"><i class="sb">10:24</i><img src="assets/screens/report.webp" alt="Report screen: 43 videos today, split by app, with screen time" width="560" height="1213" loading="lazy"><div class="nb"><img src="assets/screens/nav_report.webp" alt="" width="560" height="104" loading="lazy"></div></div></div><figcaption><b>Report</b>Tap an app for its screen time.</figcaption></figure>
+  <figure class="shot"><div class="phone"><i class="cam"></i><div class="scr pan" style="--pan:-252cqw"><i class="sb">10:24</i><img src="assets/screens/scroll_control.webp" alt="Scroll Control screen: Smart Strict Break, Auto-Exit Reels and Block Apps" width="560" height="2429" loading="lazy"><div class="nb"><img src="assets/screens/nav_control.webp" alt="" width="560" height="104" loading="lazy"></div></div></div><figcaption><b>Scroll Control</b>Breaks with your own numbers, Auto-Exit and Block Apps.</figcaption></figure>
+  <figure class="shot"><div class="phone"><i class="cam"></i><div class="scr pan" style="--pan:-293cqw"><i class="sb">10:24</i><img src="assets/screens/insights.webp" alt="Weekly report: 624 short videos this week, 249 fewer than last week, day by day and app by app" width="560" height="2816" loading="lazy"></div></div><figcaption><b>Your week</b>Better than last week? Day by day, app by app.</figcaption></figure>
+  <figure class="shot"><div class="phone"><i class="cam"></i><div class="scr"><i class="sb">10:24</i><img src="assets/screens/avatar.webp" alt="My Avatar screen: skin tone, hairstyle and mood preview" width="560" height="1244" loading="lazy"></div></div><figcaption><b>My Avatar</b>Make the companion yours.</figcaption></figure>
+ </div>
+ <div class="dots"></div>
+</section>
+
+<section id="different">
+ <div class="wrap">
+  <div class="sec-h"><h2>Built Different from Other Blockers</h2><p>We don't shame you. Skrollify steps in where short videos pull you in, and you decide how strict it is.</p></div>
+  <div class="card brk" data-rv>
+   <div>
+    <div class="bh" style="margin-bottom:14px"><span class="tile t-b"><img src="assets/icons/stopwatch.webp" alt="" width="128" height="128" loading="lazy"></span><span class="pill p-a"><img src="assets/icons/crown.webp" alt="" width="128" height="128" loading="lazy"> Premium</span></div>
+    <p class="big">Smart Breaks: you choose how many videos you watch and how long your break is, from 1 minute to 8 hours.</p>
+    <p class="txt" style="margin-top:12px">Once a break has started, it holds. Only an emergency quiz can end it early, and even then you wait 10 minutes.</p>
+   </div>
+   <div class="set">
+    <div class="dial" data-steps="3,5,10,15,20,25,30,40,50,75,100" data-at="4"><h4><img src="assets/icons/play.webp" alt="" width="128" height="128" loading="lazy"> Videos before break</h4><div><button type="button" data-d="-1" aria-label="Fewer videos">−</button><output>20</output><button type="button" data-d="1" aria-label="More videos">+</button></div></div>
+    <div class="dial am" data-steps="1 min,5 min,10 min,15 min,30 min,1 hour,2 hours,4 hours,8 hours" data-at="3"><h4><img src="assets/icons/hourglass.webp" alt="" width="128" height="128" loading="lazy"> Break time</h4><div><button type="button" data-d="-1" aria-label="Shorter break">−</button><output>15 min</output><button type="button" data-d="1" aria-label="Longer break">+</button></div></div>
+    <p id="brk-say" class="txt" aria-live="polite" style="text-align:center;font-weight:850">After 20 videos, take a break of 15 min.</p>
+   </div>
+  </div>
+  <div class="grid g3" style="margin-top:20px">
+   <div class="card plan" data-rv><div class="bh"><span class="tile t-a"><img src="assets/icons/high_voltage.webp" alt="" width="128" height="128" loading="lazy"></span><h3>Auto-Exit Reels</h3></div><p class="txt">The moment a short video opens, you are back in your feed, or in your chats on TikTok and Snapchat. Posts, stories, chats and search stay open.</p></div>
+   <div class="card plan" data-rv><div class="bh"><span class="tile t-r"><img src="assets/icons/shield.webp" alt="" width="128" height="128" loading="lazy"></span><h3>Block Apps</h3></div><p class="txt">Some days you want an app gone completely. Pick any app on your phone and it stays closed until you unblock it.</p></div>
+   <div class="card plan" data-rv><div class="bh"><span class="tile t-v"><img src="assets/icons/door.webp" alt="" width="128" height="128" loading="lazy"></span><h3>Hard to undo, on purpose</h3></div><p class="txt">Turning Auto-Exit or Block Apps off takes a 10-minute wait on the screen. By then the urge has usually passed.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="tight" id="privacy-first">
+ <div class="wrap">
+  <div class="safe" data-rv>
+   <h2>Your Reel Data Stays on Your Phone</h2>
+   <p class="big">Accounts are optional. If you sign in, we back up your profile, daily counts and time per app, settings, streak, groups and Premium status to Firebase. Without an account, your scroll data stays on your phone.</p>
+   <ul>
+    <li><img src="assets/icons/mobile_phone.webp" alt="" width="128" height="128" loading="lazy"> Videos are recognised on your phone. Nothing on your screen is recorded or sent.</li>
+    <li><img src="assets/icons/prohibited.webp" alt="" width="128" height="128" loading="lazy"> No ads in the app, no advertising ID, and we never sell your data.</li>
+    <li><img src="assets/icons/locked.webp" alt="" width="128" height="128" loading="lazy"> Skrollify never saves what you type, your messages or your passwords.</li>
+    <li><img src="assets/icons/wastebasket.webp" alt="" width="128" height="128" loading="lazy"> Delete your account and its data any time, right in the app.</li>
+   </ul>
+   <a class="btn btn-w" href="privacy.html">Read the Privacy Policy</a>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="premium">
+ <div class="wrap">
+  <div class="sec-h"><h2>Free helps a lot. Premium holds the line.</h2></div>
+  <div class="grid g2">
+   <div class="card plan" data-rv>
+    <div class="plan-h"><span class="tile"><img src="assets/icons/seedling.webp" alt="" width="128" height="128" loading="lazy"></span><div><h3>Free</h3><p>To notice, and to stop at your limit</p></div></div>
     <ul>
-        <li>Send an email to <code>support@skrollify.com</code> with the subject <code>Refund Request - Skrollify [Order ID]</code>.</li>
-        <li>Include your Google Play GPA order number (starts with <code>GPA.xxxx-xxxx-xxxx-xxxxx</code>, found on your emailed Google Play receipt).</li>
-        <li>We will verify and issue the refund directly through the Google Play Developer Console within 24–48 business hours.</li>
+     <li><img src="assets/icons/check_mark.webp" alt="" width="128" height="128" loading="lazy"> Live counting in all 8 apps</li>
+     <li><img src="assets/icons/check_mark.webp" alt="" width="128" height="128" loading="lazy"> The emoji that talks, and your own companion</li>
+     <li><img src="assets/icons/check_mark.webp" alt="" width="128" height="128" loading="lazy"> Daily limit and Daily Limit Lock</li>
+     <li><img src="assets/icons/check_mark.webp" alt="" width="128" height="128" loading="lazy"> Daily report with screen time for each app</li>
+     <li><img src="assets/icons/check_mark.webp" alt="" width="128" height="128" loading="lazy"> Streak and friend groups, with a free account</li>
+     <li><img src="assets/icons/check_mark.webp" alt="" width="128" height="128" loading="lazy"> Mood, Ring and Today widgets</li>
     </ul>
+   </div>
+   <div class="card plan pro" data-rv>
+    <div class="plan-h"><span class="tile t-a"><img src="assets/icons/crown.webp" alt="" width="128" height="128" loading="lazy"></span><div><h3>Premium</h3><p>Everything in Free, and more control</p></div></div>
+    <ul>
+     <li><img src="assets/icons/star.webp" alt="" width="128" height="128" loading="lazy"> Smart Breaks that hold</li>
+     <li><img src="assets/icons/star.webp" alt="" width="128" height="128" loading="lazy"> Auto-Exit Reels</li>
+     <li><img src="assets/icons/star.webp" alt="" width="128" height="128" loading="lazy"> Block Apps</li>
+     <li><img src="assets/icons/star.webp" alt="" width="128" height="128" loading="lazy"> Your week on one page, ready to share</li>
+     <li><img src="assets/icons/star.webp" alt="" width="128" height="128" loading="lazy"> The Week widget</li>
+     <li><img src="assets/icons/star.webp" alt="" width="128" height="128" loading="lazy"> Create up to 15 friend groups instead of 5</li>
+    </ul>
+    <p class="txt">Monthly or annual, linked to your Skrollify account. Google Play shows the price for your country before you pay, and you can cancel there any time.</p>
+   </div>
+  </div>
+ </div>
+</section>
 
-    <h2>4. How to Cancel Subscriptions</h2>
-    <p>Canceling a recurring subscription prevents all future billing while keeping your Pro access active through the end of the paid billing period:</p>
-    <ol>
-        <li>Open the <strong>Google Play Store</strong> app on your Android device.</li>
-        <li>Tap your profile icon in the top right corner > <strong>Payments & subscriptions</strong> > <strong>Subscriptions</strong>.</li>
-        <li>Select <strong>Skrollify</strong> and tap <strong>Cancel subscription</strong>.</li>
-    </ol>
+<section id="faq">
+ <div class="wrap">
+  <div class="sec-h"><h2>Good questions</h2></div>
+  <div class="faq">
+   <details><summary>Is Skrollify free?</summary><p>Yes, you can download and use it for free, without ads. Premium is optional and adds Smart Breaks, Auto-Exit, Block Apps, the weekly report, the Week widget and more friend groups.</p></details>
+   <details><summary>Do I need an account?</summary><p>Not for counting, the report, your companion, the widgets or the Daily Limit Lock. You need one for the streak, for friend groups and for Premium.</p></details>
+   <details><summary>Why does it ask for the Accessibility permission?</summary><p>Android has no other way for an app to notice that a new short video is on the screen. Skrollify uses it to count short videos and to carry out the limits you turn on. It works on your phone, and what it sees is never recorded or sent. You can turn it off any time in Android settings.</p></details>
+   <details><summary>The counter stopped. What can I do?</summary><p>Some phones pause apps in the background to save battery. Open Skrollify: it shows you the one step that brings the counter back and takes you to the right setting. To keep it running, set Skrollify's battery use to "Unrestricted" and, on phones like Realme, Oppo, Vivo or Xiaomi, allow it to start by itself (often called "Auto-launch" or "Autostart").</p></details>
+   <details><summary>Is every video counted exactly?</summary><p>We work hard on it, but not every count is perfect. When an app like Instagram or TikTok changes its screens, a video can be missed or counted wrongly until we update Skrollify. An ad that isn't marked as one can count too.</p></details>
+   <details><summary>Can I still get out of a break?</summary><p>Yes. If you pass the emergency quiz, the break ends 10 minutes later. And you always stay in charge of your phone: you can turn off Skrollify's permissions or uninstall it at any time.</p></details>
+   <details><summary>Which phones and languages does it support?</summary><p>Phones with Android 7.0 or newer. The app speaks English, Español, Português (Brasil), Deutsch, Français, Italiano, हिन्दी, Bahasa Indonesia, Türkçe, 日本語 and 한국어.</p></details>
+   <details><summary>How do I cancel Premium?</summary><p>In the Google Play Store app: tap your profile picture, then Payments &amp; subscriptions, then Subscriptions. Premium stays active until the end of the time you paid for. Uninstalling the app does not cancel it. <a href="refund.html">Refund Policy</a></p></details>
+  </div>
+ </div>
+</section>
 
-    <h2>5. Contact Us</h2>
-    <p>For any billing inquiries, order verifications, or refund questions, email us at <a href="mailto:support@skrollify.com" style="color:var(--emerald-dark); font-weight:800;">support@skrollify.com</a>.</p>
+<section class="alt" id="legal">
+ <div class="wrap">
+  <div class="sec-h"><h2>Privacy and legal</h2><p>Everything we save and every rule, in plain words.</p></div>
+  <div class="grid g2">
+   <a class="card lk" id="privacy" href="privacy.html"><span class="tile"><img src="assets/icons/locked.webp" alt="" width="128" height="128" loading="lazy"></span><span><b>Privacy Policy</b><span>What stays on your phone and what is saved online</span></span></a>
+   <a class="card lk" id="terms" href="terms.html"><span class="tile t-b"><img src="assets/icons/page.webp" alt="" width="128" height="128" loading="lazy"></span><span><b>Terms &amp; Conditions</b><span>The rules for using Skrollify and Premium</span></span></a>
+   <a class="card lk" id="refund" href="refund.html"><span class="tile t-a"><img src="assets/icons/credit_card.webp" alt="" width="128" height="128" loading="lazy"></span><span><b>Refund Policy</b><span>How to get your money back, and how to cancel</span></span></a>
+   <a class="card lk" id="delete-account" href="delete-account.html"><span class="tile t-r"><img src="assets/icons/wastebasket.webp" alt="" width="128" height="128" loading="lazy"></span><span><b>Delete your account</b><span>In the app or by email</span></span></a>
+  </div>
+ </div>
+</section>
 
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="contact">
+ <div class="wrap">
+  <div class="card hello">
+   <h2>Say hello</h2>
+   <p class="txt" style="max-width:520px">A question, an idea, or something that doesn't work? Write to us. We answer within 1 to 2 business days.</p>
+   <div class="cta">
+    <a class="btn btn-w" href="mailto:support@skrollify.com"><img src="assets/icons/email.webp" alt="" width="128" height="128" loading="lazy"> support@skrollify.com</a>
+    <a class="btn btn-g" href="https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.500 2.600c0-1 1-1.600 1.900-1.100l14 8.700c.9.500.9 1.900 0 2.400l-14 8.800c-.9.500-1.900-.1-1.900-1.100z"/></svg> Get the app</a>
+   </div>
+   <div class="duo" aria-hidden="true"><img src="assets/mood/female_a_happy.webp" alt="" width="480" height="480" loading="lazy"><img src="assets/mood/male_a_happy.webp" alt="" width="480" height="480" loading="lazy"></div>
+  </div>
+ </div>
+</section>
 
-    <!-- 5. Real Contact Us Section (#contact) -->
-    <section class="contact-section" id="contact">
-        <div class="contact-card">
-            <h2>Contact Us</h2>
-            <p class="contact-desc">
-                We are dedicated to building a mindful, transparent tool that respects your focus and personal privacy. 
-                Whether you need technical support, have feature suggestions, or need assistance with billing or account deletion:
-            </p>
-            <a href="mailto:support@skrollify.com" class="contact-email-box">
-                <span>✉️</span>
-                <span>support@skrollify.com</span>
-            </a>
-            <p class="contact-promise">
-                We respond to all inquiries within 24–48 business hours.
-            </p>
-            <p style="margin-top: 10px;">
-                Have compliance, privacy, or refund questions? Review our full policies in the <a href="#legal" class="contact-legal-link">Legal Section</a>.
-            </p>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-container">
-            <a href="#home" class="footer-brand">
-                <img src="skrollify_logo.png" alt="Skrollify">
-                <span>Skrollify</span>
-            </a>
-
-            <!-- Footer Nav in EXACT ORDER: Home, Showcase, Features, Legal, Contact Us -->
-            <div class="footer-links">
-                <a href="#home" class="footer-link">Home</a>
-                <a href="#showcase" class="footer-link">Showcase</a>
-                <a href="#features" class="footer-link">Features</a>
-                <a href="#legal" class="footer-link">Legal</a>
-                <a href="#contact" class="footer-link">Contact Us</a>
-            </div>
-
-            <!-- Standalone Legal Pages -->
-            <div class="footer-legal-subnav">
-                <a href="privacy.html" class="footer-sub-link">Privacy Policy</a>
-                <a href="terms.html" class="footer-sub-link">Terms & Conditions</a>
-                <a href="refund.html" class="footer-sub-link">Refund Policy</a>
-                <a href="delete-account.html" class="footer-sub-link">Delete Account</a>
-                <a href="mailto:support@skrollify.com" class="footer-sub-link">support@skrollify.com</a>
-            </div>
-
-            <div class="footer-copy">
-                &copy; 2026 Skrollify · Developed by Ayan Haider · All Rights Reserved.
-            </div>
-        </div>
-    </footer>
-
-    <!-- Interactive Scripts: Tab Switcher, Carousel Touch Sync, Mobile Menu, Active Nav Observer -->
-    <script>
-        // 1. Mobile Menu Toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const menuIcon = document.getElementById('menuIcon');
-        const mobileOverlay = document.getElementById('mobileOverlay');
-
-        function toggleMobileMenu() {
-            const isOpen = mobileOverlay.style.display === 'block';
-            mobileOverlay.style.display = isOpen ? 'none' : 'block';
-            menuIcon.textContent = isOpen ? '☰' : '✕';
-            document.body.style.overflow = isOpen ? '' : 'hidden';
-        }
-
-        function closeMobileMenu() {
-            mobileOverlay.style.display = 'none';
-            menuIcon.textContent = '☰';
-            document.body.style.overflow = '';
-        }
-
-        menuToggle.addEventListener('click', toggleMobileMenu);
-        mobileOverlay.addEventListener('click', (e) => {
-            if (e.target === mobileOverlay) closeMobileMenu();
-        });
-
-        // 2. Showcase Carousel Touch Swiping
-        const grid = document.getElementById('showcaseGrid');
-        const cards = [document.getElementById('card-0'), document.getElementById('card-1'), document.getElementById('card-2')];
-        const dots = document.querySelectorAll('.carousel-dot');
-        const pills = document.querySelectorAll('.showcase-nav-pill');
-        const swipeHint = document.getElementById('swipeHint');
-
-        function scrollShowcaseTo(index) {
-            if (cards[index]) {
-                cards[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-            }
-            updateCarouselState(index);
-        }
-
-        function updateCarouselState(index) {
-            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-            pills.forEach((pill, i) => pill.classList.toggle('active', i === index));
-            if (swipeHint) {
-                const names = ['Daily Companion', 'Live Floating HUD', 'Feed Controls'];
-                swipeHint.textContent = `👉 Screen ${index + 1} of 3 (${names[index]})`;
-            }
-        }
-
-        let scrollTimeout;
-        grid.addEventListener('scroll', () => {
-            clearTimeout(scrollTimeout);
-            scrollTimeout = setTimeout(() => {
-                const scrollLeft = grid.scrollLeft;
-                const cardWidth = cards[0].offsetWidth + 16;
-                const activeIndex = Math.min(2, Math.max(0, Math.round(scrollLeft / cardWidth)));
-                updateCarouselState(activeIndex);
-            }, 50);
-        }, { passive: true });
-
-        // 3. Legal Tab Switching
-        function switchLegalTab(tabId, clickedBtn) {
-            const panes = document.querySelectorAll('.legal-tab-pane');
-            panes.forEach(pane => pane.classList.remove('active'));
-
-            const btns = document.querySelectorAll('.legal-tab-btn');
-            btns.forEach(btn => btn.classList.remove('active'));
-
-            const targetPane = document.getElementById('pane-' + tabId);
-            if (targetPane) targetPane.classList.add('active');
-
-            if (clickedBtn) {
-                clickedBtn.classList.add('active');
-            } else {
-                const matchBtn = Array.from(btns).find(b => b.textContent.toLowerCase().includes(tabId));
-                if (matchBtn) matchBtn.classList.add('active');
-            }
-        }
-
-        // Listen for direct URL hashes
-        window.addEventListener('DOMContentLoaded', () => {
-            const hash = window.location.hash.toLowerCase();
-            if (hash.includes('terms')) switchLegalTab('terms');
-            else if (hash.includes('refund')) switchLegalTab('refund');
-            else if (hash.includes('privacy') || hash.includes('legal')) switchLegalTab('privacy');
-        });
-
-        // 4. Active Nav IntersectionObserver (Highlights current active section)
-        const sections = document.querySelectorAll('section[id]');
-        const desktopNavLinks = document.querySelectorAll('.nav-menu .nav-link');
-        const mobileNavLinks = document.querySelectorAll('.mobile-menu-drawer .nav-link');
-
-        const observerOptions = {
-            root: null,
-            rootMargin: '-20% 0px -70% 0px',
-            threshold: 0
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.getAttribute('id');
-                    const updateLinks = (links) => {
-                        links.forEach(link => {
-                            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-                        });
-                    };
-                    updateLinks(desktopNavLinks);
-                    updateLinks(mobileNavLinks);
-                }
-            });
-        }, observerOptions);
-
-        sections.forEach(sec => observer.observe(sec));
-    </script>
+</main>
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="brand" href="#home"><img src="assets/logo.webp" alt="" width="256" height="256" loading="lazy"><span><b>Skroll<i>ify</i></b><small>MINDFUL FOCUS</small></span></a><p style="margin-top:12px">Scroll less. Smile more.</p></div>
+<div class="foot-c">
+<div><h2>App</h2><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#showcase">Screens</a></li><li><a href="#premium">Premium</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="refund.html">Refund Policy</a></li><li><a href="delete-account.html">Delete your account</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:support@skrollify.com">support@skrollify.com</a></li></ul></div>
+</div></div>
+<div class="fine"><p>&copy; 2026 Skrollify. Developed by Ayan Haider. All rights reserved.</p>
+<p>Skrollify is an independent app. Instagram, Facebook, YouTube, TikTok, Snapchat, Android and Google Play are trademarks of their owners, who are not connected with Skrollify.</p>
+<p>3D icons: Microsoft Fluent Emoji, <a href="assets/icons/LICENSE.txt">MIT License</a>. Font: Nunito, <a href="assets/fonts/OFL.txt">SIL Open Font License</a>.</p></div>
+</div></footer>
 </body>
 </html>

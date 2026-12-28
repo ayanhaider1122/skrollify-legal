@@ -1,325 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms & Conditions - Skrollify</title>
-    <meta name="description" content="Terms & Conditions for the Skrollify Android digital wellbeing application.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="skrollify_logo.png">
-    <style>
-        :root {
-            --bg-canvas: #FAF7F2;
-            --card-surface: #FFFFFF;
-            --card-subtle: #F7F3EB;
-            --text-primary: #1C1917;
-            --text-secondary: #57534E;
-            --text-muted: #78716C;
-            --border: #E8DFD1;
-            --emerald: #10B981;
-            --emerald-hover: #059669;
-            --emerald-dark: #065F46;
-            --emerald-soft: #ECFDF5;
-            --emerald-border: #A7F3D0;
-            --header-height: 72px;
-        }
-        html, body {
-            max-width: 100%;
-            overflow-x: clip;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-            scroll-padding-top: var(--header-height);
-        }
-        *, *::before, *::after { box-sizing: border-box; }
-        body {
-            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.65;
-            color: var(--text-primary);
-            background-color: var(--bg-canvas);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        nav {
-            background: rgba(250, 247, 242, 0.95);
-            backdrop-filter: blur(14px);
-            border-bottom: 1.5px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            height: var(--header-height);
-        }
-        .nav-container {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 20px;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--text-primary);
-            font-weight: 900;
-            font-size: 20px;
-        }
-        .brand img { width: 38px; height: 38px; border-radius: 11px; }
-        .nav-menu { display: flex; align-items: center; gap: 20px; }
-        .nav-link {
-            text-decoration: none;
-            color: var(--text-secondary);
-            font-weight: 700;
-            font-size: 15px;
-            transition: color 0.2s ease;
-        }
-        .nav-link:hover, .nav-link.active { color: var(--emerald-dark); }
-        .nav-btn {
-            background: var(--emerald);
-            color: #FFFFFF;
-            padding: 8px 18px;
-            border-radius: 100px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 40px auto 70px;
-            padding: 40px 32px;
-            background: var(--card-surface);
-            border: 1.5px solid var(--border);
-            border-radius: 24px;
-            box-shadow: 0 8px 24px rgba(28, 25, 23, 0.04);
-            width: 100%;
-        }
-        h1 {
-            font-size: clamp(26px, 5vw, 34px);
-            font-weight: 900;
-            color: var(--text-primary);
-            margin-bottom: 16px;
-            letter-spacing: -0.5px;
-        }
-        h2 {
-            color: var(--emerald-dark);
-            font-size: 20px;
-            font-weight: 800;
-            margin-top: 32px;
-            margin-bottom: 10px;
-            border-left: 3.5px solid var(--emerald);
-            padding-left: 10px;
-        }
-        h3 { font-size: 16.5px; font-weight: 800; margin-top: 18px; margin-bottom: 6px; }
-        p, li { color: var(--text-secondary); font-size: 15px; }
-        ul, ol { margin-bottom: 16px; padding-left: 22px; }
-        li { margin-bottom: 7px; }
-        code {
-            background: var(--card-subtle);
-            border: 1px solid var(--border);
-            padding: 2px 6px;
-            border-radius: 5px;
-            font-size: 13.5px;
-            font-family: monospace;
-            color: var(--emerald-dark);
-            font-weight: 700;
-            word-break: break-word;
-        }
-        .highlight-box {
-            background: var(--emerald-soft);
-            border: 1.5px solid var(--emerald-border);
-            border-radius: 16px;
-            padding: 18px 20px;
-            margin: 22px 0;
-        }
-        .highlight-box h3 { color: var(--emerald-dark); margin-top: 0; }
-        .highlight-box p { color: var(--emerald-dark); margin-bottom: 0; }
-        .app-id-banner {
-            background: var(--card-subtle);
-            border: 1.5px solid var(--border);
-            border-radius: 14px;
-            padding: 14px 18px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 13.5px;
-            font-weight: 700;
-        }
-        .table-wrap {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            max-width: 100%;
-            margin: 18px 0;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-        .table-wrap table {
-            min-width: 520px;
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 13.5px;
-        }
-        .table-wrap th, .table-wrap td {
-            padding: 12px 14px;
-            border-bottom: 1px solid var(--border);
-        }
-        .table-wrap th {
-            background: var(--card-subtle);
-            font-weight: 800;
-            color: var(--text-primary);
-        }
-        footer {
-            background: #111417;
-            color: #94A3B8;
-            padding: 40px 16px 32px;
-            margin-top: auto;
-        }
-        .footer-container {
-            max-width: 1140px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #FFFFFF;
-            font-weight: 900;
-            font-size: 19px;
-            text-decoration: none;
-        }
-        .footer-brand img { width: 32px; height: 32px; border-radius: 8px; }
-        .footer-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-        .footer-link {
-            color: #94A3B8;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 13.5px;
-        }
-        .footer-link:hover { color: var(--emerald); }
-        .footer-copy {
-            font-size: 13px;
-            color: #64748B;
-            width: 100%;
-            text-align: center;
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid #1E293B;
-        }
-        @media (max-width: 860px) {
-            .nav-menu { display: none; }
-            .container { padding: 26px 18px; margin: 20px auto 40px; border-radius: 18px; }
-            .footer-container { flex-direction: column; text-align: center; justify-content: center; }
-            .footer-links { justify-content: center; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms &amp; Conditions | Skrollify</title>
+<meta name="description" content="The rules for using Skrollify, Premium, limits and friend groups.">
+<link rel="canonical" href="https://skrollify.com/terms">
+<meta name="theme-color" content="#F7F4ED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skrollify">
+<meta property="og:title" content="Terms &amp; Conditions | Skrollify">
+<meta property="og:description" content="The rules for using Skrollify, Premium, limits and friend groups.">
+<meta property="og:url" content="https://skrollify.com/terms">
+<meta property="og:image" content="https://skrollify.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skrollify: Scroll less. Smile more.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="skrollify_logo.png">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<script src="assets/site.js?v=4" defer></script>
 </head>
 <body>
-    <nav>
-        <div class="nav-container">
-            <a href="index.html#home" class="brand">
-                <img src="skrollify_logo.png" alt="Skrollify">
-                <span>Skrollify</span>
-            </a>
-            <div class="nav-menu">
-                <a href="index.html#home" class="nav-link">Home</a>
-                <a href="index.html#showcase" class="nav-link">Showcase</a>
-                <a href="index.html#features" class="nav-link">Features</a>
-                <a href="index.html#legal" class="nav-link active">Legal</a>
-                <a href="index.html#contact" class="nav-link">Contact Us</a>
-                <a href="https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify" class="nav-btn" target="_blank" rel="noopener">
-                    <span>Get App</span>
-                    <span>↗</span>
-                </a>
-            </div>
-            <a href="index.html" class="nav-btn" style="padding:6px 14px; font-size:13px;">
-                <span>← Home</span>
-            </a>
-        </div>
-    </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="index.html"><img src="assets/logo.webp" alt="" width="256" height="256"><span><b>Skroll<i>ify</i></b><small>MINDFUL FOCUS</small></span></a>
+<nav class="nav-wide" aria-label="Main menu"><a href="index.html#features">Features</a><a href="index.html#showcase">Screens</a><a href="index.html#premium">Premium</a><a href="index.html#faq">Questions</a><a href="index.html#legal">Legal</a><a href="index.html#contact">Contact</a></nav>
+<a class="btn btn-g btn-s" href="https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify" target="_blank" rel="noopener">Get the app</a>
+<details class="menu"><summary aria-label="Menu"><span></span></summary><nav aria-label="Main menu"><a href="index.html#home"><img src="assets/icons/house.webp" alt="" width="128" height="128" fetchpriority="low"> Home</a><a href="index.html#how"><img src="assets/icons/bullseye.webp" alt="" width="128" height="128" fetchpriority="low"> How it works</a><a href="index.html#features"><img src="assets/icons/sparkles.webp" alt="" width="128" height="128" fetchpriority="low"> Features</a><a href="index.html#showcase"><img src="assets/icons/mobile_phone.webp" alt="" width="128" height="128" fetchpriority="low"> Screens</a><a href="index.html#premium"><img src="assets/icons/crown.webp" alt="" width="128" height="128" fetchpriority="low"> Premium</a><a href="index.html#faq"><img src="assets/icons/magnifier.webp" alt="" width="128" height="128" fetchpriority="low"> Questions</a><a href="index.html#legal"><img src="assets/icons/locked.webp" alt="" width="128" height="128" fetchpriority="low"> Legal</a><a href="index.html#contact"><img src="assets/icons/email.webp" alt="" width="128" height="128" fetchpriority="low"> Contact</a></nav></details>
+</div></header>
+<main id="main">
+<div class="doc-h wrap"><img src="assets/icons/page.webp" alt="" width="128" height="128" loading="lazy"><h1>Terms &amp; Conditions</h1><p>Effective December 28, 2026</p></div>
+<div class="wrap doc">
+<details class="toc"><summary>On this page</summary><ol><li><a href="#agreeing-to-these-terms">Agreeing to these terms</a></li><li><a href="#what-you-may-do-with-the-app">What you may do with the app</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#premium">Premium</a></li><li><a href="#limits-breaks-and-waiting-times">Limits, breaks and waiting times</a></li><li><a href="#accounts-and-friend-groups">Accounts and friend groups</a></li><li><a href="#accuracy">Accuracy</a></li><li><a href="#other-apps-and-brands">Other apps and brands</a></li><li><a href="#who-owns-what">Who owns what</a></li><li><a href="#no-warranty">No warranty</a></li><li><a href="#liability">Liability</a></li><li><a href="#changes">Changes</a></li><li><a href="#law-and-contact">Law and contact</a></li></ol></details>
+<article class="card sheet">
+<h2 id="agreeing-to-these-terms">Agreeing to these terms</h2>
+<p>These terms apply between you and Ayan Haider, the developer of Skrollify ("we", "us"). By installing or using the Skrollify app (com.ayanhaider.skrollify) you agree to them. If you don't agree, please don't use the app. You must be at least 13 years old, or 16 in the European Union.</p>
 
-    <main class="container">
-        <h1>Terms & Conditions</h1>
-        
-    <div class="app-id-banner">
-        <span>Application: <code>com.ayanhaider.skrollify</code></span>
-        <span>Effective Date: December 21, 2026</span>
-    </div>
+<h2 id="what-you-may-do-with-the-app">What you may do with the app</h2>
+<p>You may install and use Skrollify on Android devices that you own or control, for your own personal, non-commercial use. This right is limited, not exclusive, can't be passed on, and ends if you break these terms. Please don't copy, resell or take apart the app, and don't use it to harm others.</p>
 
-    <h2>1. Acceptance of Terms</h2>
-    <p>By downloading, installing, accessing, or using Skrollify ("Application"), developed by Ayan Haider, you agree to be bound by these Terms and Conditions ("Terms"). If you do not agree, do not install or use the Application.</p>
+<h2 id="permissions">Permissions</h2>
+<p>To count short videos and carry out the limits you turn on, the app uses Android's <strong>AccessibilityService API</strong>. By allowing it, you agree that the app evaluates scrolling and the layout of supported video apps on your phone, as described in the <a href="privacy.html">Privacy Policy</a>.</p>
+<p>The app may also ask for permission to display over other apps (for the emoji and the cards), for Usage access (for screen time in your report), for notifications, and for unrestricted battery use. Each one is your choice, and you can take it back at any time in Android settings. A feature that needs a permission does not work without it.</p>
 
-    <h2>2. License Grant & Permitted Use</h2>
-    <p>Subject to these Terms, we grant you a limited, personal, non-exclusive, non-transferable, revocable license to download, install, and use Skrollify on Android devices that you own or control, strictly for personal, non-commercial digital wellbeing and productivity purposes.</p>
+<h2 id="premium">Premium</h2>
+<p>Skrollify is free to download and use. Skrollify Premium (also called Pro in the app) is an optional subscription, monthly or annual. It adds Scroll Control (Smart Break, Auto-Exit Reels and Block Apps), Weekly Insights and trends, the Week widget, and more friend groups. You need a Skrollify account for it.</p>
+<ul>
+<li><strong>Price:</strong> Google Play shows the price for your country before you pay. Prices can differ between countries.</li>
+<li><strong>Payment:</strong> Google Play charges your Google account when you confirm the purchase.</li>
+<li><strong>Renewal:</strong> the subscription renews automatically until you cancel it.</li>
+<li><strong>Cancelling:</strong> cancel at any time in Google Play under Payments &amp; subscriptions › Subscriptions. Premium stays active until the end of the time you paid for. Uninstalling the app or deleting your Skrollify account does not cancel a subscription.</li>
+<li><strong>Refunds:</strong> see the <a href="refund.html">Refund Policy</a>.</li>
+</ul>
 
-    <h2>3. Accessibility Service Usage & Consent</h2>
-    <p>To count short-video scrolls and provide mindful feed intervention, the Application utilizes Android's AccessibilityService API. By granting Accessibility permission, you expressly acknowledge and consent to local evaluation of vertical scroll gestures within supported video applications. You may revoke this permission at any time in Android System Settings.</p>
-    <p>The Application may also ask for Usage Access (to show each app's screen time in your Report), for permission to display over other apps (for the floating emoji and the break cards), and for notifications. Each of these is your choice, and you can turn it off at any time in Android System Settings. A feature that needs a permission does not work without it.</p>
+<h2 id="limits-breaks-and-waiting-times">Limits, breaks and waiting times</h2>
+<p>Some features are made to be hard to switch off, because that is how they help. When you turn on the Daily Limit Lock, a Smart Break, Auto-Exit Reels or Block Apps, the app may cover or close short videos or the apps you chose. It may ask you to wait, or to pass a short quiz, before a feature turns off or a break ends.</p>
+<p>You can always stop all of this by turning off the app's permissions in Android settings or by uninstalling it. Don't use these features on apps you may need in an emergency.</p>
 
-    <h2>4. Subscriptions & Payments</h2>
-    <p>Skrollify is free to download and use. Skrollify Premium (Pro) is an optional subscription, billed monthly or annually through Google Play. It unlocks Scroll Control (Smart Break, Auto-Exit and Block Apps), Weekly Insights & Trends, and more friend groups.</p>
-    <ul>
-        <li><strong>Price:</strong> Google Play shows the price for your country before you pay. Prices can differ between countries.</li>
-        <li><strong>Billing:</strong> Payments are billed to your Google Play account upon purchase confirmation.</li>
-        <li><strong>Automatic Renewal:</strong> Subscriptions automatically renew unless canceled at least 24 hours prior to the end of the current billing cycle.</li>
-        <li><strong>Managing Subscriptions:</strong> You can manage or cancel your subscription at any time in the Google Play Store app under Payments & Subscriptions. Uninstalling the Application or deleting your Skrollify account does not cancel a subscription.</li>
-    </ul>
+<h2 id="accounts-and-friend-groups">Accounts and friend groups</h2>
+<p>An account is optional. Please give a correct email address and keep your password safe. If you join a friend group, its members can see your name, your count of today and yesterday, and your streak. They can share the leaderboard as a picture.</p>
+<p>Choose a name that isn't offensive and doesn't pretend to be someone else. Share an invite code only with people you want in the group. You can leave a group or <a href="delete-account.html">delete your account</a> at any time. We may close accounts that are used to harm others or the service.</p>
 
-    <h2>5. Limits, Breaks & Waiting Times</h2>
-    <p>Some features are made to be hard to switch off, because that is how they help you. When you turn on a Smart Break, Auto-Exit, Block Apps or the Daily Limit Lock, the Application may cover or close short videos, and may ask you to wait or to pass a short quiz before the feature turns off. You can always stop these features by turning off the Application's permissions in Android System Settings or by uninstalling it.</p>
+<h2 id="accuracy">Accuracy</h2>
+<p>Counts, screen times and streaks are there to help you notice your habits. They can be incomplete or slightly wrong, for example after another app changes its screens. An ad that isn't marked as one can count as a video. Skrollify is not medical or psychological advice.</p>
 
-    <h2>6. Accounts & Friend Groups</h2>
-    <p>An account is optional. If you join a friend group, its members can see your name, your daily scroll count and your streak. Please choose a name that is not offensive and does not pretend to be someone else, and share a group code only with people you want in the group. You can leave a group or delete your account at any time.</p>
+<h2 id="other-apps-and-brands">Other apps and brands</h2>
+<p>Skrollify is an independent app. It is not made, approved or sponsored by Instagram, Facebook, YouTube, TikTok, Snapchat, Google or their owners. Their names and logos belong to them and are used only to say which apps Skrollify works with. Your use of those apps is covered by their own terms.</p>
 
-    <h2>7. Intellectual Property</h2>
-    <p>All rights, title, and interest in and to Skrollify, including but not limited to the living 2.5D companion artwork, mascots, user interface designs, logos, animations, code, and documentation, are the exclusive intellectual property of Ayan Haider, protected by international copyright and intellectual property laws.</p>
+<h2 id="who-owns-what">Who owns what</h2>
+<p>Skrollify, its name, logo, companion characters, design, text and code belong to Ayan Haider and are protected by copyright and other laws. Some parts come from others under their own licences, such as Microsoft's Fluent Emoji (MIT License) and the Nunito font (SIL Open Font License).</p>
 
-    <h2>8. Disclaimer of Warranties</h2>
-    <p>The Application is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, whether express or implied. While we strive to maintain uninterrupted tracking across third-party apps, we do not warrant that third-party video apps will not update their layouts or interfere with event detection.</p>
-    <p>Scroll counts, screen times and streaks are there to help you notice your habits. They can be incomplete or slightly wrong, for example after another app changes its layout. Skrollify is not medical or psychological advice.</p>
+<h2 id="no-warranty">No warranty</h2>
+<p>The app is provided "as is" and "as available", without warranties of any kind, as far as the law allows this. We can't promise that it always runs without interruption or works with every version of every other app.</p>
 
-    <h2>9. Limitation of Liability</h2>
-    <p>To the maximum extent permitted by applicable law, in no event shall the developer be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use or inability to use the Application.</p>
+<h2 id="liability">Liability</h2>
+<p>As far as the law allows, we are not liable for indirect, incidental, special, consequential or punitive damages that come from using the app or not being able to use it. Rights that the law gives you as a consumer, and that can't be limited, stay as they are.</p>
 
-    <h2>10. Governing Law & Contact</h2>
-    <p>These Terms shall be governed by and construed in accordance with applicable laws. For questions regarding these Terms, contact us at <a href="mailto:support@skrollify.com" style="color:var(--emerald-dark); font-weight:800;">support@skrollify.com</a>.</p>
+<h2 id="changes">Changes</h2>
+<p>We may update the app and these terms. The date at the top shows the latest version. If you keep using the app after a change, the new terms apply.</p>
 
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <a href="index.html#home" class="footer-brand">
-                <img src="skrollify_logo.png" alt="Skrollify">
-                <span>Skrollify</span>
-            </a>
-            <div class="footer-links">
-                <a href="index.html#home" class="footer-link">Home</a>
-                <a href="index.html#showcase" class="footer-link">Showcase</a>
-                <a href="index.html#features" class="footer-link">Features</a>
-                <a href="index.html#legal" class="footer-link">Legal</a>
-                <a href="index.html#contact" class="footer-link">Contact Us</a>
-                <a href="mailto:support@skrollify.com" class="footer-link">support@skrollify.com</a>
-            </div>
-            <div class="footer-copy">
-                &copy; 2026 Skrollify · Developed by Ayan Haider · All Rights Reserved.
-            </div>
-        </div>
-    </footer>
+<h2 id="law-and-contact">Law and contact</h2>
+<p>These terms are governed by the applicable laws. For questions, write to <a href="mailto:support@skrollify.com">support@skrollify.com</a>.</p>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="brand" href="index.html"><img src="assets/logo.webp" alt="" width="256" height="256" loading="lazy"><span><b>Skroll<i>ify</i></b><small>MINDFUL FOCUS</small></span></a><p style="margin-top:12px">Scroll less. Smile more.</p></div>
+<div class="foot-c">
+<div><h2>App</h2><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#features">Features</a></li><li><a href="index.html#showcase">Screens</a></li><li><a href="index.html#premium">Premium</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="refund.html">Refund Policy</a></li><li><a href="delete-account.html">Delete your account</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="index.html#faq">Questions</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="mailto:support@skrollify.com">support@skrollify.com</a></li></ul></div>
+</div></div>
+<div class="fine"><p>&copy; 2026 Skrollify. Developed by Ayan Haider. All rights reserved.</p>
+<p>Skrollify is an independent app. Instagram, Facebook, YouTube, TikTok, Snapchat, Android and Google Play are trademarks of their owners, who are not connected with Skrollify.</p>
+<p>3D icons: Microsoft Fluent Emoji, <a href="assets/icons/LICENSE.txt">MIT License</a>. Font: Nunito, <a href="assets/fonts/OFL.txt">SIL Open Font License</a>.</p></div>
+</div></footer>
 </body>
 </html>

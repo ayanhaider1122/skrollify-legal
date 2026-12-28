@@ -1,335 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Account & Data - Skrollify</title>
-    <meta name="description" content="Delete Account & Data for the Skrollify Android digital wellbeing application.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="skrollify_logo.png">
-    <style>
-        :root {
-            --bg-canvas: #FAF7F2;
-            --card-surface: #FFFFFF;
-            --card-subtle: #F7F3EB;
-            --text-primary: #1C1917;
-            --text-secondary: #57534E;
-            --text-muted: #78716C;
-            --border: #E8DFD1;
-            --emerald: #10B981;
-            --emerald-hover: #059669;
-            --emerald-dark: #065F46;
-            --emerald-soft: #ECFDF5;
-            --emerald-border: #A7F3D0;
-            --header-height: 72px;
-        }
-        html, body {
-            max-width: 100%;
-            overflow-x: clip;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-            scroll-padding-top: var(--header-height);
-        }
-        *, *::before, *::after { box-sizing: border-box; }
-        body {
-            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.65;
-            color: var(--text-primary);
-            background-color: var(--bg-canvas);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        nav {
-            background: rgba(250, 247, 242, 0.95);
-            backdrop-filter: blur(14px);
-            border-bottom: 1.5px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            height: var(--header-height);
-        }
-        .nav-container {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 20px;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--text-primary);
-            font-weight: 900;
-            font-size: 20px;
-        }
-        .brand img { width: 38px; height: 38px; border-radius: 11px; }
-        .nav-menu { display: flex; align-items: center; gap: 20px; }
-        .nav-link {
-            text-decoration: none;
-            color: var(--text-secondary);
-            font-weight: 700;
-            font-size: 15px;
-            transition: color 0.2s ease;
-        }
-        .nav-link:hover, .nav-link.active { color: var(--emerald-dark); }
-        .nav-btn {
-            background: var(--emerald);
-            color: #FFFFFF;
-            padding: 8px 18px;
-            border-radius: 100px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 40px auto 70px;
-            padding: 40px 32px;
-            background: var(--card-surface);
-            border: 1.5px solid var(--border);
-            border-radius: 24px;
-            box-shadow: 0 8px 24px rgba(28, 25, 23, 0.04);
-            width: 100%;
-        }
-        h1 {
-            font-size: clamp(26px, 5vw, 34px);
-            font-weight: 900;
-            color: var(--text-primary);
-            margin-bottom: 16px;
-            letter-spacing: -0.5px;
-        }
-        h2 {
-            color: var(--emerald-dark);
-            font-size: 20px;
-            font-weight: 800;
-            margin-top: 32px;
-            margin-bottom: 10px;
-            border-left: 3.5px solid var(--emerald);
-            padding-left: 10px;
-        }
-        h3 { font-size: 16.5px; font-weight: 800; margin-top: 18px; margin-bottom: 6px; }
-        p, li { color: var(--text-secondary); font-size: 15px; }
-        ul, ol { margin-bottom: 16px; padding-left: 22px; }
-        li { margin-bottom: 7px; }
-        code {
-            background: var(--card-subtle);
-            border: 1px solid var(--border);
-            padding: 2px 6px;
-            border-radius: 5px;
-            font-size: 13.5px;
-            font-family: monospace;
-            color: var(--emerald-dark);
-            font-weight: 700;
-            word-break: break-word;
-        }
-        .highlight-box {
-            background: var(--emerald-soft);
-            border: 1.5px solid var(--emerald-border);
-            border-radius: 16px;
-            padding: 18px 20px;
-            margin: 22px 0;
-        }
-        .highlight-box h3 { color: var(--emerald-dark); margin-top: 0; }
-        .highlight-box p { color: var(--emerald-dark); margin-bottom: 0; }
-        .app-id-banner {
-            background: var(--card-subtle);
-            border: 1.5px solid var(--border);
-            border-radius: 14px;
-            padding: 14px 18px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 13.5px;
-            font-weight: 700;
-        }
-        .table-wrap {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            max-width: 100%;
-            margin: 18px 0;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-        .table-wrap table {
-            min-width: 520px;
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 13.5px;
-        }
-        .table-wrap th, .table-wrap td {
-            padding: 12px 14px;
-            border-bottom: 1px solid var(--border);
-        }
-        .table-wrap th {
-            background: var(--card-subtle);
-            font-weight: 800;
-            color: var(--text-primary);
-        }
-        footer {
-            background: #111417;
-            color: #94A3B8;
-            padding: 40px 16px 32px;
-            margin-top: auto;
-        }
-        .footer-container {
-            max-width: 1140px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #FFFFFF;
-            font-weight: 900;
-            font-size: 19px;
-            text-decoration: none;
-        }
-        .footer-brand img { width: 32px; height: 32px; border-radius: 8px; }
-        .footer-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-        .footer-link {
-            color: #94A3B8;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 13.5px;
-        }
-        .footer-link:hover { color: var(--emerald); }
-        .footer-copy {
-            font-size: 13px;
-            color: #64748B;
-            width: 100%;
-            text-align: center;
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid #1E293B;
-        }
-        @media (max-width: 860px) {
-            .nav-menu { display: none; }
-            .container { padding: 26px 18px; margin: 20px auto 40px; border-radius: 18px; }
-            .footer-container { flex-direction: column; text-align: center; justify-content: center; }
-            .footer-links { justify-content: center; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your account | Skrollify</title>
+<meta name="description" content="How to delete your Skrollify account and all its data, in the app or by email.">
+<link rel="canonical" href="https://skrollify.com/delete-account">
+<meta name="theme-color" content="#F7F4ED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skrollify">
+<meta property="og:title" content="Delete your account | Skrollify">
+<meta property="og:description" content="How to delete your Skrollify account and all its data, in the app or by email.">
+<meta property="og:url" content="https://skrollify.com/delete-account">
+<meta property="og:image" content="https://skrollify.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skrollify: Scroll less. Smile more.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../skrollify_logo.png">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
+<link rel="preload" href="../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=4">
+<script src="../assets/site.js?v=4" defer></script>
 </head>
 <body>
-    <nav>
-        <div class="nav-container">
-            <a href="index.html#home" class="brand">
-                <img src="skrollify_logo.png" alt="Skrollify">
-                <span>Skrollify</span>
-            </a>
-            <div class="nav-menu">
-                <a href="index.html#home" class="nav-link">Home</a>
-                <a href="index.html#showcase" class="nav-link">Showcase</a>
-                <a href="index.html#features" class="nav-link">Features</a>
-                <a href="index.html#legal" class="nav-link active">Legal</a>
-                <a href="index.html#contact" class="nav-link">Contact Us</a>
-                <a href="https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify" class="nav-btn" target="_blank" rel="noopener">
-                    <span>Get App</span>
-                    <span>↗</span>
-                </a>
-            </div>
-            <a href="index.html" class="nav-btn" style="padding:6px 14px; font-size:13px;">
-                <span>← Home</span>
-            </a>
-        </div>
-    </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="../index.html"><img src="../assets/logo.webp" alt="" width="256" height="256"><span><b>Skroll<i>ify</i></b><small>MINDFUL FOCUS</small></span></a>
+<nav class="nav-wide" aria-label="Main menu"><a href="../index.html#features">Features</a><a href="../index.html#showcase">Screens</a><a href="../index.html#premium">Premium</a><a href="../index.html#faq">Questions</a><a href="../index.html#legal">Legal</a><a href="../index.html#contact">Contact</a></nav>
+<a class="btn btn-g btn-s" href="https://play.google.com/store/apps/details?id=com.ayanhaider.skrollify" target="_blank" rel="noopener">Get the app</a>
+<details class="menu"><summary aria-label="Menu"><span></span></summary><nav aria-label="Main menu"><a href="../index.html#home"><img src="../assets/icons/house.webp" alt="" width="128" height="128" fetchpriority="low"> Home</a><a href="../index.html#how"><img src="../assets/icons/bullseye.webp" alt="" width="128" height="128" fetchpriority="low"> How it works</a><a href="../index.html#features"><img src="../assets/icons/sparkles.webp" alt="" width="128" height="128" fetchpriority="low"> Features</a><a href="../index.html#showcase"><img src="../assets/icons/mobile_phone.webp" alt="" width="128" height="128" fetchpriority="low"> Screens</a><a href="../index.html#premium"><img src="../assets/icons/crown.webp" alt="" width="128" height="128" fetchpriority="low"> Premium</a><a href="../index.html#faq"><img src="../assets/icons/magnifier.webp" alt="" width="128" height="128" fetchpriority="low"> Questions</a><a href="../index.html#legal"><img src="../assets/icons/locked.webp" alt="" width="128" height="128" fetchpriority="low"> Legal</a><a href="../index.html#contact"><img src="../assets/icons/email.webp" alt="" width="128" height="128" fetchpriority="low"> Contact</a></nav></details>
+</div></header>
+<main id="main">
+<div class="doc-h wrap"><img src="../assets/icons/wastebasket.webp" alt="" width="128" height="128" loading="lazy"><h1>Delete your account</h1><p>Account and data deletion · Updated December 28, 2026</p></div>
+<div class="wrap doc">
+<details class="toc"><summary>On this page</summary><ol><li><a href="#in-the-app">In the app</a></li><li><a href="#by-email-without-the-app">By email, without the app</a></li><li><a href="#what-is-deleted">What is deleted</a></li><li><a href="#what-stays">What stays</a></li><li><a href="#if-you-never-signed-in">If you never signed in</a></li><li><a href="#contact">Contact</a></li></ol></details>
+<article class="card sheet">
+<div class="glance"><h2>In short</h2><ul>
+<li><img src="../assets/icons/mobile_phone.webp" alt="" width="128" height="128" loading="lazy"><span>In the app: Settings › Delete Account. Your data is deleted right away.</span></li>
+<li><img src="../assets/icons/email.webp" alt="" width="128" height="128" loading="lazy"><span>Without the app: write to us. We delete your data within 2 business days.</span></li>
+<li><img src="../assets/icons/credit_card.webp" alt="" width="128" height="128" loading="lazy"><span>A Premium subscription must be cancelled separately in Google Play.</span></li>
+</ul></div>
 
-    <main class="container">
-        <h1>Account & Data Deletion Instructions</h1>
-        
-    <div class="app-id-banner">
-        <span>Application: <code>com.ayanhaider.skrollify</code></span>
-        <span>Account & Data Deletion Policy</span>
-    </div>
+<h2 id="in-the-app">In the app</h2>
+<p>Stay online while you do this, so that your data is also deleted on the server.</p>
+<ol>
+<li>Open Skrollify and tap the gear at the top right to open <strong>Settings</strong>.</li>
+<li>Scroll down to <strong>Account</strong> and tap <strong>Delete Account</strong>.</li>
+<li>Type <strong>skrollify</strong> and tap <strong>Delete</strong>.</li>
+<li>Confirm with <strong>Yes, Delete Forever</strong>. This can't be undone.</li>
+</ol>
+<p>For security, Google sometimes removes a login only if you signed in recently. Your saved data is deleted in any case, but an empty login (your email address and user number) can then remain. To remove it too, sign in once more and delete the account again, or write to us.</p>
 
-    <div class="highlight-box">
-        <h3>Your Data, Your Control</h3>
-        <p>In compliance with Google Play Data Safety requirements and global privacy standards (GDPR / CCPA), Skrollify provides clear, immediate, and permanent mechanisms to delete your account and all associated cloud data.</p>
-    </div>
+<h2 id="by-email-without-the-app">By email, without the app</h2>
+<p>If you have uninstalled the app or can't use your phone:</p>
+<ol>
+<li>Write to <a href="mailto:support@skrollify.com?subject=Account%20Deletion%20Request%20-%20Skrollify">support@skrollify.com</a> with the subject <strong>Account Deletion Request - Skrollify</strong>.</li>
+<li>Send it from the email address of your Skrollify account, so that we know it is yours.</li>
+</ol>
+<p>We delete your account within 2 business days and write back when it is done.</p>
 
-    <h2>1. Option 1: In-App Instant Account Deletion (Recommended)</h2>
-    <p>If you created an optional cloud account in Skrollify, you can permanently delete your account and all associated data directly from within the Android application:</p>
-    <ol>
-        <li>Open the <strong>Skrollify</strong> app on your Android device.</li>
-        <li>Tap your <strong>Profile Avatar</strong> in the top navigation bar.</li>
-        <li>Tap the <strong>Settings (Gear)</strong> icon in the top right corner.</li>
-        <li>Scroll down to the <strong>Account & Security</strong> section.</li>
-        <li>Tap <strong>Delete Account & Cloud Data</strong>.</li>
-        <li>Confirm your decision when prompted.</li>
-    </ol>
-    <p><strong>Result:</strong> Your Firebase Authentication record, chosen display name, avatar configuration, squad memberships, and all cloud daily streak records are permanently and irreversibly purged from our database immediately.</p>
+<h2 id="what-is-deleted">What is deleted</h2>
+<ul>
+<li><strong>Your login:</strong> email address, name and user number in Firebase Authentication.</li>
+<li><strong>Your profile and settings:</strong> avatar, daily limit, tracked apps, streak, Premium link.</li>
+<li><strong>Your daily numbers:</strong> every day's counts and time in short videos.</li>
+<li><strong>Your groups:</strong> you are removed from every friend group. A group you made passes to another member, and an empty group is deleted.</li>
+<li><strong>In the app:</strong> if you delete the account in the app, the data on that phone is wiped as well.</li>
+</ul>
 
-    <h2>2. Option 2: Web & Email Deletion Request</h2>
-    <p>If you have uninstalled the app or cannot access your Android device, you can submit a manual deletion request by email:</p>
-    <ul>
-        <li>Send an email to <a href="mailto:support@skrollify.com?subject=Account%20Deletion%20Request%20-%20Skrollify" style="color:var(--emerald-dark); font-weight:800;">support@skrollify.com</a>.</li>
-        <li>Use the subject line: <code>Account Deletion Request - Skrollify</code>.</li>
-        <li>Provide the email address associated with your Google Sign-In or your Skrollify user ID.</li>
-    </ul>
-    <p>We process all email deletion requests within <strong>24 to 48 business hours</strong> and will send you a confirmation once your cloud records have been permanently erased.</p>
+<h2 id="what-stays">What stays</h2>
+<p>We keep none of your account data. Google keeps the order records of purchases, as tax and accounting laws require. Emails you sent us stay in our inbox until we delete them; tell us if you want them gone too.</p>
+<p><strong>Subscription:</strong> deleting your account does not cancel Premium. Cancel it in Google Play under Payments &amp; subscriptions › Subscriptions.</p>
 
-    <h2>3. Deleting Local On-Device Data</h2>
-    <p>If you used Skrollify anonymously without creating a cloud account, all your scroll metrics and preferences reside exclusively on your physical phone. To permanently erase this local data:</p>
-    <ol>
-        <li>Open Android <strong>Settings</strong> on your phone.</li>
-        <li>Go to <strong>Apps</strong> &gt; <strong>Skrollify</strong>.</li>
-        <li>Tap <strong>Storage & cache</strong>.</li>
-        <li>Tap <strong>Clear storage (or Clear data)</strong>.</li>
-    </ol>
-    <p>Uninstalling the Skrollify application also immediately deletes the local sandbox database.</p>
+<h2 id="if-you-never-signed-in">If you never signed in</h2>
+<p>Then your data is only on your phone. Uninstalling Skrollify deletes it. To delete it and keep the app:</p>
+<ol>
+<li>Open Android <strong>Settings › Apps › Skrollify</strong>.</li>
+<li>Tap <strong>Storage &amp; cache</strong>.</li>
+<li>Tap <strong>Clear storage</strong> or <strong>Clear data</strong>.</li>
+</ol>
 
-    <h2>4. Data Retention Policy Post-Deletion</h2>
-    <p>When an account deletion request is processed:</p>
-    <ul>
-        <li><strong>Cloud Account & Profile:</strong> Deleted immediately and irreversibly.</li>
-        <li><strong>Daily Scroll History:</strong> Purged immediately from cloud Firestore.</li>
-        <li><strong>Squad Memberships:</strong> Removed from all friend squads immediately.</li>
-        <li><strong>Retained Data:</strong> ZERO user personal data is retained. Financial transaction records (GPA invoice numbers) are maintained solely within Google Play Console as required by tax and accounting regulations.</li>
-    </ul>
-
-    <h2>5. Contact Support</h2>
-    <p>For any questions regarding account or data deletion, email our dedicated developer support at <a href="mailto:support@skrollify.com" style="color:var(--emerald-dark); font-weight:800;">support@skrollify.com</a>.</p>
-
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <a href="index.html#home" class="footer-brand">
-                <img src="skrollify_logo.png" alt="Skrollify">
-                <span>Skrollify</span>
-            </a>
-            <div class="footer-links">
-                <a href="index.html#home" class="footer-link">Home</a>
-                <a href="index.html#showcase" class="footer-link">Showcase</a>
-                <a href="index.html#features" class="footer-link">Features</a>
-                <a href="index.html#legal" class="footer-link">Legal</a>
-                <a href="index.html#contact" class="footer-link">Contact Us</a>
-                <a href="mailto:support@skrollify.com" class="footer-link">support@skrollify.com</a>
-            </div>
-            <div class="footer-copy">
-                &copy; 2026 Skrollify · Developed by Ayan Haider · All Rights Reserved.
-            </div>
-        </div>
-    </footer>
+<h2 id="contact">Contact</h2>
+<p>If something doesn't work, write to <a href="mailto:support@skrollify.com">support@skrollify.com</a>. More about your data is in the <a href="../privacy.html">Privacy Policy</a>.</p>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="brand" href="../index.html"><img src="../assets/logo.webp" alt="" width="256" height="256" loading="lazy"><span><b>Skroll<i>ify</i></b><small>MINDFUL FOCUS</small></span></a><p style="margin-top:12px">Scroll less. Smile more.</p></div>
+<div class="foot-c">
+<div><h2>App</h2><ul><li><a href="../index.html#how">How it works</a></li><li><a href="../index.html#features">Features</a></li><li><a href="../index.html#showcase">Screens</a></li><li><a href="../index.html#premium">Premium</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="../privacy.html">Privacy Policy</a></li><li><a href="../terms.html">Terms &amp; Conditions</a></li><li><a href="../refund.html">Refund Policy</a></li><li><a href="../delete-account.html">Delete your account</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="../index.html#faq">Questions</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="mailto:support@skrollify.com">support@skrollify.com</a></li></ul></div>
+</div></div>
+<div class="fine"><p>&copy; 2026 Skrollify. Developed by Ayan Haider. All rights reserved.</p>
+<p>Skrollify is an independent app. Instagram, Facebook, YouTube, TikTok, Snapchat, Android and Google Play are trademarks of their owners, who are not connected with Skrollify.</p>
+<p>3D icons: Microsoft Fluent Emoji, <a href="../assets/icons/LICENSE.txt">MIT License</a>. Font: Nunito, <a href="../assets/fonts/OFL.txt">SIL Open Font License</a>.</p></div>
+</div></footer>
 </body>
 </html>
